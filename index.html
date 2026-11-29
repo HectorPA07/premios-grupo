@@ -580,7 +580,7 @@
       min-height: 1.1em;
     }
 
-    /* Barra inferior de finalización en Categoría 12 */
+    /* Barra inferior de finalización en la última categoría */
     .finish-banner {
       margin-top: 42px;
       background: #0d0f12;
@@ -1124,7 +1124,7 @@
         <button class="nav-btn" id="nextCatBtn">Siguiente →</button>
       </div>
       <div class="progress-pill">
-        Has votado en <span id="votedCount">0</span> / <span id="totalCats">12</span> categorías
+        Has votado en <span id="votedCount">0</span> / <span id="totalCats">20</span> categorías
       </div>
     </div>
 
@@ -1135,7 +1135,7 @@
 
     <section class="nominees-grid" id="nomineesGrid"></section>
 
-    <!-- Banner final que aparece al votar en la categoría 12 -->
+    <!-- Banner final que aparece al votar en la última categoría -->
     <div class="finish-banner" id="finishBanner" style="display: none;">
       <div class="finish-banner-text">
         <h3>¡Has llegado al final de la votación!</h3>
@@ -1153,7 +1153,7 @@
       Tu papeleta ya está registrada correctamente bajo tu contraseña. Ya puedes cerrar esta pestaña o ventana con total tranquilidad.
     </p>
     <div class="finish-stats" id="finishStats">
-      Has votado en <strong>12 / 12</strong> categorías
+      Has votado en <strong>20 / 20</strong> categorías
     </div>
     <div class="finish-actions">
       <button class="nav-btn" id="reviewVotesBtn">← Revisar o cambiar mis votos</button>
@@ -1234,20 +1234,19 @@
     // 1. PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE (la obtienes en Firebase Console)
     // =========================================================================
     const firebaseConfig = {
-  apiKey: "AIzaSyAPQT0nKhEdpIYBW_nzYfFysni4DFfZlOI",
-  authDomain: "premios-366c3.firebaseapp.com",
-  projectId: "premios-366c3",
-  storageBucket: "premios-366c3.firebasestorage.app",
-  messagingSenderId: "508328510982",
-  appId: "1:508328510982:web:30f49842e8c7a353b66587",
-  measurementId: "G-JWM0957NG1"
+      apiKey: "PEGA_AQUI_TU_API_KEY",
+      authDomain: "PEGA_AQUI_TU_AUTH_DOMAIN",
+      projectId: "PEGA_AQUI_TU_PROJECT_ID",
+      storageBucket: "PEGA_AQUI_TU_STORAGE_BUCKET",
+      messagingSenderId: "PEGA_AQUI_TU_MESSAGING_SENDER_ID",
+      appId: "PEGA_AQUI_TU_APP_ID"
     };
 
     // Contraseña del Modo Gala y clave maestra de administrador
     const GALA_PIN = "27occa";
 
     // =========================================================================
-    // 2. DATOS DEL GRUPO Y CATEGORÍAS
+    // 2. DATOS DEL GRUPO Y CATEGORÍAS (20 CATEGORÍAS)
     // =========================================================================
     const PARTICIPANTS = [
       { id: "guille",       name: "Guille",  subtitle: "",      img: "fotos/Gui.jpg" },
@@ -1264,18 +1263,26 @@
     ];
 
     const CATEGORIES = [
-      { id: "cat_1",  title: "Ausente del año",    desc: "Quien ha faltado a más planes o no ha estado en los más importantes." },
-      { id: "cat_2",  title: "Borracho/a del año", desc: "Persona que más le ha dado a la botella." },
-      { id: "cat_3",  title: "Madre/Padre del año",desc: "Persona que ha estado más encima del resto (como una madre/padre)." },
-      { id: "cat_4",  title: "Pinchado/a del año", desc: "Aquel integrante que más ha pinchado fiestas." },
-      { id: "cat_5",  title: "Muyado/a del año",   desc: "Quien ha muyado más del grupo." },
-      { id: "cat_6",  title: "Enfadado/a del año", desc: "Quien se ha enfadado más del grupo." },
-      { id: "cat_7",  title: "Mayor desarrollo",   desc: "Quien ha cambiado más este año." },
-      { id: "cat_8",  title: "Asistente del año",  desc: "Quien ha puesto más asistencias del grupo." },
-      { id: "cat_9",  title: "Premio Putas",       desc: "A quien le haya perdido más la noche (más líos, etc.)." },
-      { id: "cat_10", title: "Premio Kopa",        desc: "Jugador/a revelación o nuevo/a, con mayor potencial a futuro." },
-      { id: "cat_11", title: "Premio Puskas",      desc: "Gol más espectacular del año." },
-      { id: "cat_12", title: "Balón de oro",       desc: "MVP del grupo este año." }
+      { id: "cat_1",  title: "Ausente del año",               desc: "Quien ha faltado a más planes o no ha estado en los más importantes." },
+      { id: "cat_2",  title: "Borracho/a del año",            desc: "Persona que más le ha dado a la botella." },
+      { id: "cat_3",  title: "Madre/Padre del año",           desc: "Persona que ha estado más encima del resto (como una madre/padre)." },
+      { id: "cat_4",  title: "Pinchado/a del año",            desc: "Aquel integrante que más ha pinchado fiestas." },
+      { id: "cat_5",  title: "Muyado/a del año",              desc: "Quien ha muyado más del grupo." },
+      { id: "cat_6",  title: "Enfadado/a del año",            desc: "Quien se ha enfadado más del grupo." },
+      { id: "cat_13", title: "Doble cara",                    desc: "Quien cambia su personalidad más habiendo bebido." },
+      { id: "cat_14", title: "Psicólogo/a del año",           desc: "Quien hace más de psicólogo/a del grupo con sus consejos." },
+      { id: "cat_15", title: "Conductor/a del año (Pa mal)",  desc: "Quien conduce peor." },
+      { id: "cat_16", title: "Estudioso/a del año",           desc: "Quien ha dedicado más tiempo a estudiar del año." },
+      { id: "cat_17", title: "Deportista del año",            desc: "Quien ha entrenado cardio/fuerza y se ha cuidado mejor." },
+      { id: "cat_18", title: "DJ del año",                    desc: "Quien ha puesto mejor música en los coches/altavoces." },
+      { id: "cat_19", title: "Influencer del año",            desc: "Quien ha estado más activo por redes." },
+      { id: "cat_20", title: "Rasco del año",                 desc: "Quien ha querido gastar menos / no ir a sitios por gastar dinero." },
+      { id: "cat_7",  title: "Mayor desarrollo",              desc: "Quien ha cambiado más este año." },
+      { id: "cat_8",  title: "Asistente del año",             desc: "Quien ha puesto más asistencias del grupo." },
+      { id: "cat_9",  title: "Premio Putas",                  desc: "A quien le haya perdido más la noche (más líos, etc.)." },
+      { id: "cat_10", title: "Premio Kopa",                   desc: "Jugador/a revelación o nuevo/a, con mayor potencial a futuro." },
+      { id: "cat_11", title: "Premio Puskas",                 desc: "Gol más espectacular del año." },
+      { id: "cat_12", title: "Balón de oro",                  desc: "MVP del grupo este año." }
     ];
 
     // =========================================================================
