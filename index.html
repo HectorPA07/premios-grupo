@@ -132,6 +132,16 @@
       cursor: not-allowed;
     }
 
+    .btn-gold {
+      background-color: var(--gold);
+      color: #000000;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background-color: #fad36b;
+      box-shadow: 0 6px 24px rgba(245, 196, 81, 0.35);
+    }
+
     /* Contenedor principal */
     .container {
       position: relative;
@@ -417,6 +427,16 @@
 
     .nav-btn.finish-ready:hover {
       background: var(--accent-hover);
+    }
+
+    .nav-btn.palmares-shortcut {
+      border-color: rgba(245, 196, 81, 0.55);
+      color: var(--gold);
+    }
+
+    .nav-btn.palmares-shortcut:hover {
+      background: rgba(245, 196, 81, 0.12);
+      border-color: var(--gold);
     }
 
     .cat-select {
@@ -1002,6 +1022,195 @@
       letter-spacing: 0.04em;
     }
 
+    /* =========================================================================
+       PALMARÉS FINAL DE LA GALA (LISTA DE TROFEOS + CORONA)
+       ========================================================================= */
+    .palmares-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .palmares-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .palmares-row {
+      display: grid;
+      grid-template-columns: 60px 68px 1fr auto;
+      align-items: center;
+      gap: 18px;
+      background: #0b0d10;
+      border: 1px solid #1f242a;
+      padding: 16px 22px;
+      border-radius: 4px;
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .palmares-row.champion {
+      border-color: var(--gold);
+      background: radial-gradient(circle at left, rgba(245, 196, 81, 0.16) 0%, #0b0d10 72%);
+      box-shadow: 0 0 38px rgba(245, 196, 81, 0.22);
+    }
+
+    .palmares-rank {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #6b7280;
+    }
+
+    .palmares-row.champion .palmares-rank {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 0 12px rgba(245, 196, 81, 0.65));
+    }
+
+    .palmares-avatar-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #14171a;
+      flex-shrink: 0;
+    }
+
+    .palmares-row.champion .palmares-avatar-wrap {
+      outline: 2px solid var(--gold);
+    }
+
+    .palmares-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .palmares-person-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .palmares-person-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    .champion-tag {
+      background: var(--gold);
+      color: #000000;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+
+    .palmares-trophies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .trophy-badge {
+      background: #15191f;
+      border: 1px solid #282e37;
+      color: #e5e7eb;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+
+    .palmares-row.champion .trophy-badge {
+      background: rgba(245, 196, 81, 0.09);
+      border-color: rgba(245, 196, 81, 0.42);
+      color: #fef08a;
+    }
+
+    .trophy-badge.balon-oro {
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .no-trophies-text {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .palmares-count-box {
+      text-align: right;
+      min-width: 96px;
+    }
+
+    .palmares-count-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .palmares-row.champion .palmares-count-num {
+      color: var(--gold);
+    }
+
+    .palmares-count-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .palmares-footer-actions {
+      margin-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 700px) {
+      .palmares-row {
+        grid-template-columns: 42px 54px 1fr;
+        gap: 12px;
+        padding: 14px;
+      }
+      .palmares-avatar-wrap {
+        width: 54px;
+        height: 54px;
+      }
+      .palmares-count-box {
+        grid-column: 1 / -1;
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #1a1e24;
+      }
+    }
+
     @keyframes pulseFocus {
       0%, 100% { transform: translateY(0); box-shadow: 0 0 22px rgba(243, 156, 107, 0.12); }
       50% { transform: translateY(-4px); box-shadow: 0 0 38px rgba(243, 156, 107, 0.28); }
@@ -1161,7 +1370,7 @@
     </div>
   </section>
 
-  <!-- Vista Modo Gala -->
+  <!-- Vista Modo Gala (Categorías y Podio) -->
   <main class="container" id="galaView" style="display: none;">
     <div class="gala-banner">
       <span><strong>MODO GALA EN DIRECTO</strong> — Han votado <strong id="totalVotersStat">0</strong> / 11 integrantes</span>
@@ -1170,6 +1379,7 @@
         <button class="nav-btn" id="galaPrevBtn">← Anterior</button>
         <select class="cat-select" id="galaCatSelect"></select>
         <button class="nav-btn" id="galaNextBtn">Siguiente →</button>
+        <button class="nav-btn palmares-shortcut" id="openPalmaresShortcutBtn">👑 Palmarés</button>
       </div>
     </div>
 
@@ -1183,6 +1393,29 @@
     <div class="gala-controls">
       <button class="btn-gala btn-reveal-big" id="revealStepBtn">🥁 REVELAR 3.º PUESTO</button>
       <span class="shortcut-hint">También puedes pulsar la barra espaciadora para avanzar</span>
+    </div>
+  </main>
+
+  <!-- Vista Final del Modo Gala: PALMARÉS OFICIAL -->
+  <main class="container" id="galaPalmaresView" style="display: none;">
+    <div class="gala-banner">
+      <span><strong>CLAUSURA DE LA GALA</strong> — Recuento final sobre <strong id="palmaresVotersStat">0</strong> / 11 papeletas</span>
+      <div class="cat-controls">
+        <button class="nav-btn" id="backToCategoriesBtn">← Volver a categorías</button>
+      </div>
+    </div>
+
+    <section class="category-header">
+      <span class="palmares-kicker">Resumen Oficial de Ganadores</span>
+      <h1 class="category-title">PALMARÉS DE LA GALA</h1>
+      <p class="category-desc">Trofeos conquistados por cada integrante del grupo en las 20 categorías de este año.</p>
+    </section>
+
+    <section class="palmares-list" id="palmaresList"></section>
+
+    <div class="palmares-footer-actions">
+      <button class="nav-btn" id="backToBalonOroBtn">← Volver al Balón de oro</button>
+      <button class="btn-gala btn-gold" id="celebratePalmaresBtn">🎉 CELEBRAR CON CONFETI</button>
     </div>
   </main>
 
@@ -1231,16 +1464,16 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // =========================================================================
-    // 1. PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE (la obtienes en Firebase Console)
+    // 1. CONFIGURACIÓN DE FIREBASE
     // =========================================================================
     const firebaseConfig = {
-  apiKey: "AIzaSyAPQT0nKhEdpIYBW_nzYfFysni4DFfZlOI",
-  authDomain: "premios-366c3.firebaseapp.com",
-  projectId: "premios-366c3",
-  storageBucket: "premios-366c3.firebasestorage.app",
-  messagingSenderId: "508328510982",
-  appId: "1:508328510982:web:30f49842e8c7a353b66587",
-  measurementId: "G-JWM0957NG1"
+      apiKey: "AIzaSyAPQT0nKhEdpIYBW_nzYfFysni4DFfZlOI",
+      authDomain: "premios-366c3.firebaseapp.com",
+      projectId: "premios-366c3",
+      storageBucket: "premios-366c3.firebasestorage.app",
+      messagingSenderId: "508328510982",
+      appId: "1:508328510982:web:30f49842e8c7a353b66587",
+      measurementId: "G-JWM0957NG1"
     };
 
     // Contraseña del Modo Gala y clave maestra de administrador
@@ -1514,6 +1747,7 @@
 
     // Estado Modo Gala
     let isGalaMode = false;
+    let isPalmaresView = false;
     let galaCatIndex = 0;
     let revealStage = 0;
     let isRevealing = false;
@@ -1528,6 +1762,7 @@
     const votingView = document.getElementById("votingView");
     const finishView = document.getElementById("finishView");
     const galaView = document.getElementById("galaView");
+    const galaPalmaresView = document.getElementById("galaPalmaresView");
     const galaSpotlight = document.getElementById("galaSpotlight");
     const voterBadge = document.getElementById("voterBadge");
 
@@ -1540,6 +1775,7 @@
       votingView.style.display = "none";
       finishView.style.display = "none";
       galaView.style.display = "none";
+      galaPalmaresView.style.display = "none";
     }
 
     function showReception(resetVoter = false) {
@@ -1552,6 +1788,7 @@
         updateReceptionVoteStatus();
       }
       isGalaMode = false;
+      isPalmaresView = false;
       galaSpotlight.classList.remove("active");
       document.getElementById("toggleGalaBtn").textContent = "MODO GALA";
       voterBadge.style.display = "none";
@@ -1567,6 +1804,7 @@
         return;
       }
       isGalaMode = false;
+      isPalmaresView = false;
       galaSpotlight.classList.remove("active");
       document.getElementById("toggleGalaBtn").textContent = "MODO GALA";
       voterBadge.style.display = "flex";
@@ -1919,10 +2157,11 @@
     }
 
     // =========================================================================
-    // 7. LÓGICA DEL MODO GALA SECUENCIAL (3.º -> 2.º -> 1.º CON SUSPENSE)
+    // 7. LÓGICA DEL MODO GALA SECUENCIAL (3.º -> 2.º -> 1.º + PALMARÉS FINAL)
     // =========================================================================
     async function enterGalaMode() {
       isGalaMode = true;
+      isPalmaresView = false;
       voterBadge.style.display = "none";
       hideAllViews();
       galaView.style.display = "block";
@@ -1932,6 +2171,14 @@
       galaCatIndex = 0;
       revealStage = 0;
       lastRevealedRank = null;
+      renderGalaCategory();
+    }
+
+    function returnToGalaCategories(targetIdx = galaCatIndex) {
+      isPalmaresView = false;
+      galaCatIndex = targetIdx;
+      hideAllViews();
+      galaView.style.display = "block";
       renderGalaCategory();
     }
 
@@ -2072,6 +2319,7 @@
 
       const revealBtn = document.getElementById("revealStepBtn");
       revealBtn.disabled = false;
+      revealBtn.classList.remove("btn-gold");
 
       if (revealStage === 0) {
         revealBtn.textContent = "🥁 REVELAR 3.º PUESTO";
@@ -2082,7 +2330,113 @@
       } else if (galaCatIndex < CATEGORIES.length - 1) {
         revealBtn.textContent = "SIGUIENTE CATEGORÍA →";
       } else {
-        revealBtn.textContent = "🎉 FIN DE LA GALA (REPETIR CONFETI)";
+        revealBtn.textContent = "👑 VER PALMARÉS FINAL →";
+        revealBtn.classList.add("btn-gold");
+      }
+    }
+
+    function computePalmares() {
+      const tally = {};
+      PARTICIPANTS.forEach(p => {
+        tally[p.id] = {
+          ...p,
+          trophies: [],
+          totalVotes: 0
+        };
+      });
+
+      allVotesDocs.forEach(docData => {
+        if (!docData.votes) return;
+        Object.values(docData.votes).forEach(votedId => {
+          if (tally[votedId]) {
+            tally[votedId].totalVotes++;
+          }
+        });
+      });
+
+      CATEGORIES.forEach(cat => {
+        const top3 = getTop3ForCategory(cat.id);
+        const winners = top3[0] || [];
+        if (winners.length > 0 && winners[0].votes > 0) {
+          const isTie = winners.length > 1;
+          winners.forEach(w => {
+            if (tally[w.id]) {
+              tally[w.id].trophies.push({
+                id: cat.id,
+                title: cat.title,
+                votes: w.votes,
+                isTie
+              });
+            }
+          });
+        }
+      });
+
+      return Object.values(tally).sort((a, b) => {
+        if (b.trophies.length !== a.trophies.length) {
+          return b.trophies.length - a.trophies.length;
+        }
+        return b.totalVotes - a.totalVotes;
+      });
+    }
+
+    function showGalaPalmares(celebrate = true) {
+      isPalmaresView = true;
+      hideAllViews();
+      galaPalmaresView.style.display = "block";
+      galaSpotlight.classList.add("active");
+
+      document.getElementById("palmaresVotersStat").textContent = allVotesDocs.length;
+
+      const ranking = computePalmares();
+      const maxTrophies = ranking.length > 0 ? ranking[0].trophies.length : 0;
+
+      const listEl = document.getElementById("palmaresList");
+      listEl.innerHTML = "";
+
+      ranking.forEach((person, idx) => {
+        const count = person.trophies.length;
+        const isChampion = count > 0 && count === maxTrophies;
+        const fullName = `${person.name}${person.subtitle ? ` (${person.subtitle})` : ""}`;
+
+        const trophiesHTML = count > 0
+          ? `<div class="palmares-trophies">
+              ${person.trophies.map(t => `
+                <span class="trophy-badge ${t.id === "cat_12" ? "balon-oro" : ""}">
+                  🏆 ${t.title}${t.isTie ? " (empate)" : ""}
+                </span>
+              `).join("")}
+            </div>`
+          : `<div class="no-trophies-text">Sin trofeos este año</div>`;
+
+        const row = document.createElement("article");
+        row.className = `palmares-row ${isChampion ? "champion" : ""}`;
+        row.style.animationDelay = `${idx * 0.055}s`;
+
+        row.innerHTML = `
+          <div class="palmares-rank">${isChampion ? "👑" : `#${idx + 1}`}</div>
+          <div class="palmares-avatar-wrap">
+            <img src="${person.img}" alt="${person.name}" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <div class="palmares-person-header">
+              <span class="palmares-person-name">${fullName}</span>
+              ${isChampion ? `<span class="champion-tag">👑 Máximo ganador/a</span>` : ""}
+            </div>
+            ${trophiesHTML}
+          </div>
+          <div class="palmares-count-box">
+            <div class="palmares-count-num">${count}</div>
+            <div class="palmares-count-label">${count === 1 ? "Trofeo" : "Trofeos"}</div>
+          </div>
+        `;
+
+        listEl.appendChild(row);
+      });
+
+      if (celebrate) {
+        launchConfetti(true);
+        playRevealFanfare(1);
       }
     }
 
@@ -2096,8 +2450,7 @@
           lastRevealedRank = null;
           renderGalaCategory();
         } else {
-          launchConfetti(true);
-          playRevealFanfare(1);
+          showGalaPalmares(true);
         }
         return;
       }
@@ -2281,6 +2634,15 @@
       }
     };
 
+    // Eventos Palmarés Final
+    document.getElementById("openPalmaresShortcutBtn").onclick = () => showGalaPalmares(false);
+    document.getElementById("backToCategoriesBtn").onclick = () => returnToGalaCategories(galaCatIndex);
+    document.getElementById("backToBalonOroBtn").onclick = () => returnToGalaCategories(CATEGORIES.length - 1);
+    document.getElementById("celebratePalmaresBtn").onclick = () => {
+      launchConfetti(true);
+      playRevealFanfare(1);
+    };
+
     document.addEventListener("keydown", (e) => {
       if (
         e.code === "Space" &&
@@ -2289,7 +2651,12 @@
         profileAuthModal.classList.contains("hidden")
       ) {
         e.preventDefault();
-        triggerSuspenseReveal();
+        if (isPalmaresView) {
+          launchConfetti(true);
+          playRevealFanfare(1);
+        } else {
+          triggerSuspenseReveal();
+        }
       }
     });
 
