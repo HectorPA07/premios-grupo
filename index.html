@@ -2914,10 +2914,10 @@
         nextDir: { x: 0, y: 0 }
       };
       pacState.ghosts = [
-        { x: (9 + 0.5) * PAC_TILE,  y: (8 + 0.5) * PAC_TILE,  dir: { x: -1, y: 0 }, color: "#ef4444", inHouse: false },
-        { x: (9 + 0.5) * PAC_TILE,  y: (10 + 0.5) * PAC_TILE, dir: { x: 0, y: -1 }, color: "#f472b6", inHouse: true },
-        { x: (8 + 0.5) * PAC_TILE,  y: (10 + 0.5) * PAC_TILE, dir: { x: 1, y: 0 },  color: "#38bdf8", inHouse: true },
-        { x: (10 + 0.5) * PAC_TILE, y: (10 + 0.5) * PAC_TILE, dir: { x: -1, y: 0 }, color: "#f39c6b", inHouse: true }
+        { x: (9 + 0.5) * PAC_TILE,  y: (8 + 0.5) * PAC_TILE,  dir: { x: -1, y: 0 }, color: "#ef4444", decisionTile: "" },
+        { x: (9 + 0.5) * PAC_TILE,  y: (10 + 0.5) * PAC_TILE, dir: { x: 0, y: -1 }, color: "#f472b6", decisionTile: "" },
+        { x: (8 + 0.5) * PAC_TILE,  y: (10 + 0.5) * PAC_TILE, dir: { x: 1, y: 0 },  color: "#38bdf8", decisionTile: "" },
+        { x: (10 + 0.5) * PAC_TILE, y: (10 + 0.5) * PAC_TILE, dir: { x: -1, y: 0 }, color: "#f39c6b", decisionTile: "" }
       ];
     }
 
@@ -2987,25 +2987,38 @@
       const row = Math.floor(entity.y / PAC_TILE);
       const centerX = (col + 0.5) * PAC_TILE;
       const centerY = (row + 0.5) * PAC_TILE;
-
       const distToCenter = Math.hypot(entity.x - centerX, entity.y - centerY);
 
-      if (distToCenter <= speed + 0.5) {
-        if (chooseDirFn) {
-          const chosen = chooseDirFn(col, row);
-          if (chosen) {
+      if (!isGhost) {
+        const nd = entity.nextDir;
+        const wantsTurn = (nd.x !== 0 || nd.y !== 0) && (nd.x !== entity.dir.x || nd.y !== entity.dir.y);
+        if (wantsTurn && distToCenter <= speed + 1.5 && isTileWalkable(col + nd.x, row + nd.y, false)) {
+          entity.x = centerX;
+          entity.y = centerY;
+          entity.dir = { x: nd.x, y: nd.y };
+        }
+
+        if (distToCenter <= speed + 0.5 && !isTileWalkable(col + entity.dir.x, row + entity.dir.y, false)) {
+          entity.x = centerX;
+          entity.y = centerY;
+          entity.dir = { x: 0, y: 0 };
+        }
+      } else {
+        const tileKey = `${col},${row}`;
+        if (distToCenter <= speed + 1.0 && entity.decisionTile !== tileKey) {
+          entity.decisionTile = tileKey;
+          const chosen = chooseDirFn ? chooseDirFn(col, row) : null;
+          if (chosen && (chosen.x !== entity.dir.x || chosen.y !== entity.dir.y)) {
             entity.x = centerX;
             entity.y = centerY;
             entity.dir = chosen;
           }
         }
 
-        if (!isTileWalkable(col + entity.dir.x, row + entity.dir.y, isGhost)) {
+        if (distToCenter <= speed + 0.5 && !isTileWalkable(col + entity.dir.x, row + entity.dir.y, true)) {
           entity.x = centerX;
           entity.y = centerY;
-          if (!isGhost) {
-            entity.dir = { x: 0, y: 0 };
-          }
+          entity.decisionTile = "";
         }
       }
 
@@ -3028,13 +3041,7 @@
         }
       }
 
-      moveEntityOnGrid(pac, pacSpeed, false, (col, row) => {
-        const nd = pac.nextDir;
-        if ((nd.x !== 0 || nd.y !== 0) && isTileWalkable(col + nd.x, row + nd.y, false)) {
-          return { x: nd.x, y: nd.y };
-        }
-        return null;
-      });
+      moveEntityOnGrid(pac, pacSpeed, false, null);
 
       if (pac.dir.x !== 0 || pac.dir.y !== 0) {
         pacState.mouthPhase += 0.22 * dtScale;
@@ -3136,6 +3143,7 @@
             g.x = (9 + 0.5) * PAC_TILE;
             g.y = (10 + 0.5) * PAC_TILE;
             g.dir = { x: 0, y: -1 };
+            g.decisionTile = "";
             playPacSound("eatGhost");
             updatePacmanHUD();
           } else {
