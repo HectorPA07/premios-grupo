@@ -152,7 +152,7 @@
     }
 
     /* =========================================================================
-       SALA DE RECEPCIÓN (Selector a la izquierda + Foto y Arcade a la derecha)
+       SALA DE RECEPCIÓN (Selector a la izquierda + Foto y Tablón a la derecha)
        ========================================================================= */
     .reception-container {
       position: relative;
@@ -377,8 +377,8 @@
       font-size: 0.88rem;
     }
 
-    /* Tarjeta de acceso al Minijuego en Bienvenido */
-    .arcade-promo-bar {
+    /* Tarjeta de acceso al Tablón de Anuncios en Recepción */
+    .board-promo-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -390,13 +390,13 @@
       border-radius: 4px;
     }
 
-    .arcade-promo-info {
+    .board-promo-info {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .arcade-promo-icon {
+    .board-promo-icon {
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -405,11 +405,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       flex-shrink: 0;
     }
 
-    .arcade-promo-title {
+    .board-promo-title {
       font-size: 0.92rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -417,336 +417,280 @@
       color: var(--gold);
     }
 
-    .arcade-promo-desc {
+    .board-promo-desc {
       font-size: 0.82rem;
       color: #d1d5db;
       margin-top: 2px;
     }
 
     /* =========================================================================
-       ZONA ARCADE — PAC-MAN + TOP 3 AL LADO
+       TABLÓN DE ANUNCIOS DEL GRUPO
        ========================================================================= */
-    .arcade-layout {
-      display: grid;
-      grid-template-columns: 1fr 390px;
-      gap: 28px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .arcade-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .arcade-board-panel {
-      background: #0b0d10;
-      border: 1px solid #22262b;
-      border-radius: 4px;
-      padding: 22px;
+    .board-layout {
+      max-width: 920px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      gap: 24px;
     }
 
-    .arcade-hud {
-      width: 100%;
-      max-width: 494px;
+    .board-compose-card {
+      background: #0b0d10;
+      border: 1px solid #262b31;
+      border-radius: 4px;
+      padding: 22px 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .board-compose-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: #13161b;
-      border: 1px solid #242930;
-      padding: 12px 16px;
-      border-radius: 3px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .hud-stat {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .hud-label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .hud-value {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-
-    .hud-value.gold {
-      color: var(--gold);
-    }
-
-    .canvas-stage {
-      position: relative;
-      width: 100%;
-      max-width: 494px;
-      background: #050608;
-      border: 2px solid #262c36;
+    .board-compose-avatar {
+      width: 42px;
+      height: 42px;
       border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      background: #161a20;
+      border: 1px solid var(--accent);
+      flex-shrink: 0;
     }
 
-    #pacmanCanvas {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .canvas-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(5, 6, 8, 0.84);
-      backdrop-filter: blur(3px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      z-index: 5;
-    }
-
-    .canvas-overlay.hidden {
-      display: none;
-    }
-
-    .overlay-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .overlay-sub {
-      font-size: 0.9rem;
-      color: #e5e7eb;
-      max-width: 320px;
-      line-height: 1.45;
-      margin-bottom: 20px;
-    }
-
-    .arcade-controls-row {
-      width: 100%;
-      max-width: 494px;
-      margin-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Cruceta táctil para móviles */
-    .touch-dpad {
-      display: none;
-      margin-top: 18px;
-      grid-template-columns: repeat(3, 58px);
-      grid-template-rows: repeat(2, 54px);
-      gap: 8px;
-      justify-content: center;
-    }
-
-    @media (max-width: 850px) {
-      .touch-dpad {
-        display: grid;
-      }
-    }
-
-    .dpad-btn {
-      background: #181c22;
-      border: 1px solid #2d333d;
-      color: #ffffff;
-      font-size: 1.25rem;
-      font-weight: 800;
-      border-radius: 4px;
-      cursor: pointer;
-      user-select: none;
-      touch-action: manipulation;
-    }
-
-    .dpad-btn:active {
-      background: var(--gold);
-      color: #000000;
-      border-color: var(--gold);
-    }
-
-    /* Panel derecho: Top 3 Arcade */
-    .arcade-sidebar {
-      background: #0b0d10;
-      border: 1px solid #22262b;
-      border-radius: 4px;
-      padding: 24px;
-    }
-
-    .sidebar-kicker {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .sidebar-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.75rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .sidebar-desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-      margin-bottom: 20px;
-    }
-
-    .arcade-top3-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .top3-card {
-      display: grid;
-      grid-template-columns: 38px 50px 1fr auto;
-      align-items: center;
-      gap: 12px;
-      background: #13161b;
-      border: 1px solid #242930;
-      padding: 12px 14px;
-      border-radius: 4px;
-    }
-
-    .top3-card.pos-1 {
-      border-color: var(--gold);
-      background: radial-gradient(circle at left, rgba(245, 196, 81, 0.16) 0%, #13161b 75%);
-      box-shadow: 0 0 24px rgba(245, 196, 81, 0.16);
-    }
-
-    .top3-card.pos-2 {
-      border-color: rgba(203, 213, 225, 0.65);
-    }
-
-    .top3-card.pos-3 {
-      border-color: rgba(205, 127, 50, 0.65);
-    }
-
-    .top3-medal {
-      font-size: 1.35rem;
-      text-align: center;
-      font-weight: 900;
-    }
-
-    .top3-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 4px;
-      overflow: hidden;
-      background: #1c2026;
-    }
-
-    .top3-avatar img {
+    .board-compose-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .top3-name {
+    .board-compose-who {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .board-compose-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .board-textarea {
+      width: 100%;
+      min-height: 104px;
+      resize: vertical;
+      background: #13161b;
+      border: 1px solid #2a3038;
+      border-radius: 3px;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      padding: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .board-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .board-compose-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .board-char-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .board-locked-banner {
+      background: linear-gradient(90deg, rgba(243, 156, 107, 0.12) 0%, #0b0d10 80%);
+      border: 1px solid rgba(243, 156, 107, 0.45);
+      border-radius: 4px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .board-locked-text h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .board-locked-text p {
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+
+    .board-feed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1f242a;
+    }
+
+    .board-feed-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .board-feed-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .board-messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .board-post {
+      background: #0b0d10;
+      border: 1px solid #1f242a;
+      border-radius: 4px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: border-color 0.18s ease;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .board-post:hover {
+      border-color: #2e353e;
+    }
+
+    .board-post.own-post {
+      border-left: 3px solid var(--accent);
+    }
+
+    .board-post-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #161a20;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      color: #6b7280;
+    }
+
+    .board-post-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .board-post-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .board-post-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .board-post-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .board-post-author {
       font-size: 0.96rem;
       font-weight: 800;
       text-transform: uppercase;
       color: #ffffff;
     }
 
-    .top3-sub {
+    .board-post-you-tag {
+      background: rgba(243, 156, 107, 0.16);
+      border: 1px solid rgba(243, 156, 107, 0.45);
+      color: var(--accent);
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    .board-post-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .board-post-time {
       font-size: 0.76rem;
       color: var(--text-muted);
     }
 
-    .top3-score {
-      text-align: right;
-    }
-
-    .top3-score-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1;
-    }
-
-    .top3-card.pos-1 .top3-score-num {
-      color: var(--gold);
-    }
-
-    .top3-score-lbl {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
+    .board-delete-btn {
+      background: transparent;
+      border: 1px solid #2a3038;
       color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .arcade-rest-list {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #1e232a;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rest-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      color: #d1d5db;
-      padding: 6px 8px;
-      background: #0f1216;
+      font-size: 0.74rem;
+      padding: 4px 8px;
       border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .rest-row strong {
-      color: var(--accent);
+    .board-delete-btn:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.08);
     }
 
-    .guest-warning-box {
-      margin-top: 18px;
-      padding: 14px;
-      background: rgba(243, 156, 107, 0.09);
-      border: 1px solid rgba(243, 156, 107, 0.4);
-      border-radius: 4px;
-      font-size: 0.82rem;
+    .board-post-body {
+      font-size: 0.96rem;
+      line-height: 1.55;
       color: #e5e7eb;
-      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
-    .guest-warning-box button {
-      margin-top: 10px;
-      width: 100%;
+    .board-empty-state {
+      background: #0b0d10;
+      border: 1px dashed #262b31;
+      border-radius: 4px;
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
     /* Navegación de categorías */
@@ -1670,7 +1614,7 @@
         </div>
       </aside>
 
-      <!-- Derecha: Foto del grupo, entrada a votación y zona Pac-Man -->
+      <!-- Derecha: Foto del grupo, entrada a votación y Tablón de Anuncios -->
       <div class="reception-photo-panel">
         <div class="group-photo-frame">
           <img
@@ -1693,103 +1637,76 @@
           </button>
         </div>
 
-        <!-- Zona Arcade Pac-Man -->
-        <div class="arcade-promo-bar">
-          <div class="arcade-promo-info">
-            <div class="arcade-promo-icon">🕹️</div>
+        <!-- Acceso al Tablón de Anuncios -->
+        <div class="board-promo-bar">
+          <div class="board-promo-info">
+            <div class="board-promo-icon">📢</div>
             <div>
-              <div class="arcade-promo-title">Zona Arcade — Pac-Man</div>
-              <div class="arcade-promo-desc">Bate el récord del grupo y entra en el Top 3 oficial mientras esperas la gala.</div>
+              <div class="board-promo-title">Tablón de Anuncios del Grupo</div>
+              <div class="board-promo-desc">Haz campaña, suelta un comunicado o di lo que quieras. Se queda guardado para todos.</div>
             </div>
           </div>
-          <button class="btn-gala btn-gold" id="openArcadeBtn">JUGAR PAC-MAN →</button>
+          <button class="btn-gala btn-gold" id="openBoardBtn">ABRIR TABLÓN →</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ZONA ARCADE: PAC-MAN + TOP 3 -->
-  <section class="container" id="arcadeView" style="display: none;">
+  <!-- TABLÓN DE ANUNCIOS DEL GRUPO -->
+  <section class="container" id="boardView" style="display: none;">
     <div class="cat-nav">
       <div class="cat-controls">
-        <button class="nav-btn" id="backFromArcadeBtn">← Volver a Recepción</button>
-        <button class="nav-btn" id="arcadeSoundToggleBtn">🔊 Sonido Arcade: ON</button>
+        <button class="nav-btn" id="backFromBoardBtn">← Volver a Recepción</button>
       </div>
-      <div class="progress-pill" id="arcadePlayerBadge">
-        Jugando como: <span>Invitado</span>
+      <div class="progress-pill" id="boardPlayerBadge">
+        Modo lectura: <span>Sin perfil desbloqueado</span>
       </div>
     </div>
 
-    <section class="category-header" style="margin-bottom: 24px;">
-      <span class="palmares-kicker">Minijuego Oficial</span>
-      <h1 class="category-title">ZONA ARCADE — PAC-MAN</h1>
-      <p class="category-desc">Come todas las bolas, esquiva a los fantasmas y consigue la máxima puntuación para entrar en el podio.</p>
+    <section class="category-header" style="margin-bottom: 26px;">
+      <span class="palmares-kicker">Muro Oficial</span>
+      <h1 class="category-title">TABLÓN DE ANUNCIOS</h1>
+      <p class="category-desc">Cualquier integrante que haya desbloqueado su perfil puede dejar aquí su mensaje, aviso o salseo antes de la gala.</p>
     </section>
 
-    <div class="arcade-layout">
-      <!-- Izquierda: Tablero Pac-Man -->
-      <div class="arcade-board-panel">
-        <div class="arcade-hud">
-          <div class="hud-stat">
-            <span class="hud-label">Puntos</span>
-            <span class="hud-value" id="pacScore">0</span>
-          </div>
-          <div class="hud-stat">
-            <span class="hud-label">Tu Récord</span>
-            <span class="hud-value gold" id="pacPersonalBest">0</span>
-          </div>
-          <div class="hud-stat">
-            <span class="hud-label">Nivel</span>
-            <span class="hud-value" id="pacLevel">1</span>
-          </div>
-          <div class="hud-stat">
-            <span class="hud-label">Vidas</span>
-            <span class="hud-value" id="pacLives">🟡🟡🟡</span>
+    <div class="board-layout">
+      <!-- Caja para escribir (solo si hay perfil desbloqueado) -->
+      <div class="board-compose-card" id="boardComposeCard" style="display: none;">
+        <div class="board-compose-header">
+          <div class="board-compose-avatar" id="boardComposeAvatar"></div>
+          <div>
+            <div class="board-compose-who" id="boardComposeName">—</div>
+            <div class="board-compose-sub">Tu mensaje quedará visible para todo el grupo</div>
           </div>
         </div>
-
-        <div class="canvas-stage">
-          <canvas id="pacmanCanvas" width="494" height="546"></canvas>
-
-          <div class="canvas-overlay" id="pacmanOverlay">
-            <div class="overlay-title" id="pacOverlayTitle">PAC-MAN</div>
-            <p class="overlay-sub" id="pacOverlaySub">
-              Usa las flechas del teclado o WASD para moverte. Las bolas grandes te permiten comerte a los fantasmas.
-            </p>
-            <button class="btn-gala btn-gold" id="pacStartBtn">▶ EMPEZAR PARTIDA</button>
-          </div>
-        </div>
-
-        <div class="arcade-controls-row">
-          <span>Controles: Flechas / WASD</span>
-          <button class="nav-btn" id="pacRestartBtn">↻ Reiniciar partida</button>
-        </div>
-
-        <!-- Cruceta táctil en móviles -->
-        <div class="touch-dpad">
-          <div></div>
-          <button class="dpad-btn" data-dir="up">▲</button>
-          <div></div>
-          <button class="dpad-btn" data-dir="left">◀</button>
-          <button class="dpad-btn" data-dir="down">▼</button>
-          <button class="dpad-btn" data-dir="right">▶</button>
+        <textarea
+          id="boardTextarea"
+          class="board-textarea"
+          maxlength="500"
+          placeholder="Escribe aquí lo que quieras decirle al grupo..."
+        ></textarea>
+        <div class="board-compose-footer">
+          <span class="board-char-count"><span id="boardCharCount">0</span> / 500 caracteres</span>
+          <button class="btn-gala btn-gold" id="publishBoardBtn">PUBLICAR EN EL TABLÓN →</button>
         </div>
       </div>
 
-      <!-- Derecha: Top 3 Récords -->
-      <aside class="arcade-sidebar">
-        <span class="sidebar-kicker">Salón de la Fama</span>
-        <h2 class="sidebar-title">TOP 3 RÉCORDS</h2>
-        <p class="sidebar-desc">Los reyes del arcade en el grupo. La puntuación máxima de cada perfil se guarda automáticamente.</p>
-
-        <div class="arcade-top3-list" id="arcadeTop3List"></div>
-        <div class="arcade-rest-list" id="arcadeRestList" style="display: none;"></div>
-
-        <div class="guest-warning-box" id="arcadeGuestWarning" style="display: none;">
-          Estás jugando sin perfil desbloqueado. Tu puntuación actual no se guardará en el Top 3 hasta que entres con tu nombre.
-          <button class="btn-gala" id="arcadeUnlockProfileBtn">🔓 Elegir mi perfil</button>
+      <!-- Aviso si no ha iniciado sesión con su perfil -->
+      <div class="board-locked-banner" id="boardLockedBanner">
+        <div class="board-locked-text">
+          <h3>🔒 Inicia sesión para escribir</h3>
+          <p>Puedes leer todos los mensajes, pero necesitas desbloquear tu perfil con contraseña para publicar.</p>
         </div>
-      </aside>
+        <button class="btn-gala" id="boardUnlockProfileBtn">Elegir mi perfil</button>
+      </div>
+
+      <!-- Listado de publicaciones -->
+      <div class="board-feed-header">
+        <span class="board-feed-title">Publicaciones recientes</span>
+        <span class="board-feed-count" id="boardFeedCount">0 mensajes</span>
+      </div>
+
+      <div class="board-messages-list" id="boardMessagesList"></div>
     </div>
   </section>
 
@@ -1928,7 +1845,12 @@
       setDoc,
       getDoc,
       getDocs,
+      addDoc,
+      deleteDoc,
       collection,
+      query,
+      orderBy,
+      onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -2070,7 +1992,7 @@
     }
 
     // =========================================================================
-    // 4. MOTOR DE AUDIO SINTETIZADO (GALA + ARCADE)
+    // 4. MOTOR DE AUDIO SINTETIZADO (GALA)
     // =========================================================================
     let soundEnabled = true;
     let audioCtx = null;
@@ -2190,58 +2112,6 @@
       } catch (e) {}
     }
 
-    function playPacSound(type) {
-      if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        if (type === "pellet") {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(640, now + 0.055);
-          gain.gain.setValueAtTime(0.06, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.06);
-        } else if (type === "power") {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(780, now + 0.24);
-          gain.gain.setValueAtTime(0.11, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.25);
-        } else if (type === "eatGhost") {
-          osc.type = "square";
-          osc.frequency.setValueAtTime(300, now);
-          osc.frequency.exponentialRampToValueAtTime(1100, now + 0.28);
-          gain.gain.setValueAtTime(0.11, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.3);
-        } else if (type === "death") {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(480, now);
-          osc.frequency.exponentialRampToValueAtTime(75, now + 0.55);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.58);
-        }
-      } catch (e) {}
-    }
-
     // =========================================================================
     // 5. INICIALIZACIÓN DE FIREBASE Y ESTADO
     // =========================================================================
@@ -2257,7 +2127,6 @@
     let currentVoterId = null;
     let currentPasswordHash = null;
     let userVotes = {};
-    let currentPersonalPacBest = 0;
     let currentCatIndex = 0;
 
     // Estado modal autenticación
@@ -2267,10 +2136,11 @@
       existingData: null
     };
 
-    // Estado Modo Gala
+    // Estado Modo Gala & Tablón
     let isGalaMode = false;
     let isPalmaresView = false;
-    let isArcadeView = false;
+    let isBoardView = false;
+    let boardUnsubscribe = null;
     let galaCatIndex = 0;
     let revealStage = 0;
     let isRevealing = false;
@@ -2282,7 +2152,7 @@
     const pinModal = document.getElementById("pinModal");
     const profileAuthModal = document.getElementById("profileAuthModal");
     const receptionView = document.getElementById("receptionView");
-    const arcadeView = document.getElementById("arcadeView");
+    const boardView = document.getElementById("boardView");
     const votingView = document.getElementById("votingView");
     const finishView = document.getElementById("finishView");
     const galaView = document.getElementById("galaView");
@@ -2295,9 +2165,12 @@
     }
 
     function hideAllViews() {
-      stopPacmanLoop();
+      if (boardUnsubscribe) {
+        boardUnsubscribe();
+        boardUnsubscribe = null;
+      }
       receptionView.style.display = "none";
-      arcadeView.style.display = "none";
+      boardView.style.display = "none";
       votingView.style.display = "none";
       finishView.style.display = "none";
       galaView.style.display = "none";
@@ -2309,14 +2182,13 @@
         currentVoterId = null;
         currentPasswordHash = null;
         userVotes = {};
-        currentPersonalPacBest = 0;
         currentCatIndex = 0;
         updateReceptionSelectionUI();
         updateReceptionVoteStatus();
       }
       isGalaMode = false;
       isPalmaresView = false;
-      isArcadeView = false;
+      isBoardView = false;
       galaSpotlight.classList.remove("active");
       document.getElementById("toggleGalaBtn").textContent = "MODO GALA";
       voterBadge.style.display = currentVoterId ? "flex" : "none";
@@ -2333,7 +2205,7 @@
       }
       isGalaMode = false;
       isPalmaresView = false;
-      isArcadeView = false;
+      isBoardView = false;
       galaSpotlight.classList.remove("active");
       document.getElementById("toggleGalaBtn").textContent = "MODO GALA";
       voterBadge.style.display = "flex";
@@ -2477,7 +2349,6 @@
 
         const newHash = hashPassword(rawPass);
         const initialVotes = pendingAuth.existingData?.votes || {};
-        const initialPacBest = pendingAuth.existingData?.pacmanHighScore || 0;
 
         if (!isFirebaseConfigured) {
           const localAll = JSON.parse(localStorage.getItem("premios_local_all") || "{}");
@@ -2485,7 +2356,6 @@
             voterId: p.id,
             voterName: `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""}`,
             votes: initialVotes,
-            pacmanHighScore: initialPacBest,
             passwordHash: newHash
           };
           localStorage.setItem("premios_local_all", JSON.stringify(localAll));
@@ -2496,7 +2366,6 @@
               voterId: p.id,
               voterName: `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""}`,
               votes: initialVotes,
-              pacmanHighScore: initialPacBest,
               passwordHash: newHash,
               updatedAt: serverTimestamp()
             }, { merge: true });
@@ -2512,7 +2381,6 @@
         currentVoterId = p.id;
         currentPasswordHash = newHash;
         userVotes = initialVotes;
-        currentPersonalPacBest = initialPacBest;
         currentCatIndex = 0;
 
         profileAuthModal.classList.add("hidden");
@@ -2535,7 +2403,6 @@
       currentVoterId = p.id;
       currentPasswordHash = pendingAuth.existingData.passwordHash;
       userVotes = pendingAuth.existingData.votes || {};
-      currentPersonalPacBest = Number(pendingAuth.existingData.pacmanHighScore || 0);
       currentCatIndex = 0;
 
       profileAuthModal.classList.add("hidden");
@@ -2692,597 +2559,247 @@
     }
 
     // =========================================================================
-    // 7. ZONA ARCADE: PAC-MAN + CLASIFICACIÓN TOP 3
+    // 7. TABLÓN DE ANUNCIOS DEL GRUPO
     // =========================================================================
-    const PAC_TILE = 26;
-    const PAC_COLS = 19;
-    const PAC_ROWS = 21;
+    function formatBoardDate(ms) {
+      if (!ms) return "Ahora mismo";
+      const d = new Date(ms);
+      return d.toLocaleString("es-ES", {
+        day: "numeric",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
 
-    // 1 = Pared, 0 = Bola (10 pts), 2 = Vacío, 3 = Bola Poder (50 pts), 4 = Puerta fantasmas
-    const PAC_BASE_MAZE = [
-      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-      [1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,1],
-      [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
-      [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
-      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-      [1,0,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,0,1],
-      [1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1],
-      [1,1,1,1,0,1,1,1,2,1,2,1,1,1,0,1,1,1,1],
-      [1,1,1,1,0,1,2,2,2,2,2,2,2,1,0,1,1,1,1],
-      [2,2,2,2,0,2,2,1,1,4,1,1,2,2,0,2,2,2,2],
-      [1,1,1,1,0,1,2,1,2,2,2,1,2,1,0,1,1,1,1],
-      [1,1,1,1,0,1,2,1,1,1,1,1,2,1,0,1,1,1,1],
-      [1,1,1,1,0,1,2,2,2,2,2,2,2,1,0,1,1,1,1],
-      [1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1],
-      [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
-      [1,3,0,1,0,0,0,0,0,2,0,0,0,0,0,1,0,3,1],
-      [1,1,0,1,0,1,0,1,1,1,1,1,0,1,0,1,0,1,1],
-      [1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1],
-      [1,0,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,0,1],
-      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
-    ];
-
-    let pacState = {
-      running: false,
-      gameOver: false,
-      score: 0,
-      level: 1,
-      lives: 3,
-      pelletsLeft: 0,
-      frightenedTimer: 0,
-      ghostCombo: 0,
-      mouthPhase: 0,
-      maze: [],
-      pacman: { x: 0, y: 0, dir: { x: 0, y: 0 }, nextDir: { x: 0, y: 0 } },
-      ghosts: []
-    };
-
-    let pacAnimId = null;
-    let pacLastTime = 0;
-
-    async function showArcadeZone() {
+    function showBoardView() {
       isGalaMode = false;
       isPalmaresView = false;
-      isArcadeView = true;
+      isBoardView = true;
       galaSpotlight.classList.remove("active");
       document.getElementById("toggleGalaBtn").textContent = "MODO GALA";
       voterBadge.style.display = currentVoterId ? "flex" : "none";
 
       hideAllViews();
-      arcadeView.style.display = "block";
+      boardView.style.display = "block";
 
       const p = PARTICIPANTS.find(x => x.id === currentVoterId);
-      const badge = document.getElementById("arcadePlayerBadge");
-      const guestWarn = document.getElementById("arcadeGuestWarning");
+      const badge = document.getElementById("boardPlayerBadge");
+      const composeCard = document.getElementById("boardComposeCard");
+      const lockedBanner = document.getElementById("boardLockedBanner");
 
       if (p) {
         const fullName = `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""}`;
-        badge.innerHTML = `Jugando como: <span>${fullName}</span>`;
-        guestWarn.style.display = "none";
+        badge.innerHTML = `Publicando como: <span>${fullName}</span>`;
+        composeCard.style.display = "block";
+        lockedBanner.style.display = "none";
+
+        document.getElementById("boardComposeName").textContent = fullName;
+        document.getElementById("boardComposeAvatar").innerHTML = `
+          <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
+        `;
       } else {
-        badge.innerHTML = `Jugando como: <span>Invitado (sin guardar récord)</span>`;
-        guestWarn.style.display = "block";
+        badge.innerHTML = `Modo lectura: <span>Sin perfil desbloqueado</span>`;
+        composeCard.style.display = "none";
+        lockedBanner.style.display = "flex";
       }
 
-      document.getElementById("pacPersonalBest").textContent = currentPersonalPacBest;
-      resetPacmanFullGame(false);
-      await loadArcadeLeaderboard();
+      subscribeBoardMessages();
     }
 
-    async function loadArcadeLeaderboard() {
-      await fetchAllVotes();
-
-      const bestByUser = {};
-      PARTICIPANTS.forEach(p => {
-        bestByUser[p.id] = 0;
-      });
-
-      allVotesDocs.forEach(d => {
-        if (d.voterId && typeof d.pacmanHighScore === "number") {
-          bestByUser[d.voterId] = Math.max(bestByUser[d.voterId] || 0, d.pacmanHighScore);
-        }
-      });
-
-      if (currentVoterId) {
-        bestByUser[currentVoterId] = Math.max(bestByUser[currentVoterId] || 0, currentPersonalPacBest);
-        currentPersonalPacBest = bestByUser[currentVoterId];
-        document.getElementById("pacPersonalBest").textContent = currentPersonalPacBest;
-      }
-
-      const ranked = PARTICIPANTS
-        .map(p => ({ ...p, highScore: bestByUser[p.id] || 0 }))
-        .filter(p => p.highScore > 0)
-        .sort((a, b) => b.highScore - a.highScore);
-
-      const top3Container = document.getElementById("arcadeTop3List");
-      const restContainer = document.getElementById("arcadeRestList");
-      top3Container.innerHTML = "";
-      restContainer.innerHTML = "";
-
-      const medals = ["🥇", "🥈", "🥉"];
-
-      for (let i = 0; i < 3; i++) {
-        const player = ranked[i];
-        const card = document.createElement("div");
-        card.className = `top3-card pos-${i + 1}`;
-
-        if (!player) {
-          card.innerHTML = `
-            <div class="top3-medal">${medals[i]}</div>
-            <div class="top3-avatar" style="display:flex;align-items:center;justify-content:center;color:#4b5563;font-weight:800;">?</div>
-            <div>
-              <div class="top3-name" style="color:#6b7280;">Puesto libre</div>
-              <div class="top3-sub">Aún sin récord</div>
-            </div>
-            <div class="top3-score">
-              <div class="top3-score-num" style="color:#4b5563;">—</div>
-              <div class="top3-score-lbl">Pts</div>
-            </div>
-          `;
-        } else {
-          const fullName = `${player.name}${player.subtitle ? ` (${player.subtitle})` : ""}`;
-          card.innerHTML = `
-            <div class="top3-medal">${medals[i]}</div>
-            <div class="top3-avatar">
-              <img src="${player.img}" alt="${player.name}" onerror="this.style.display='none'">
-            </div>
-            <div>
-              <div class="top3-name">${fullName}</div>
-              <div class="top3-sub">Top ${i + 1} del grupo</div>
-            </div>
-            <div class="top3-score">
-              <div class="top3-score-num">${player.highScore}</div>
-              <div class="top3-score-lbl">Pts</div>
-            </div>
-          `;
-        }
-        top3Container.appendChild(card);
-      }
-
-      if (ranked.length > 3) {
-        restContainer.style.display = "flex";
-        ranked.slice(3).forEach((player, idx) => {
-          const fullName = `${player.name}${player.subtitle ? ` (${player.subtitle})` : ""}`;
-          const row = document.createElement("div");
-          row.className = "rest-row";
-          row.innerHTML = `
-            <span>#${idx + 4} ${fullName}</span>
-            <strong>${player.highScore} pts</strong>
-          `;
-          restContainer.appendChild(row);
-        });
-      } else {
-        restContainer.style.display = "none";
-      }
-    }
-
-    async function savePacmanHighScoreIfNeeded(score) {
-      if (!currentVoterId || score <= currentPersonalPacBest) return;
-
-      currentPersonalPacBest = score;
-      document.getElementById("pacPersonalBest").textContent = currentPersonalPacBest;
-
-      const voterObj = PARTICIPANTS.find(p => p.id === currentVoterId);
-      const displayName = `${voterObj.name}${voterObj.subtitle ? ` (${voterObj.subtitle})` : ""}`;
-
+    function subscribeBoardMessages() {
       if (!isFirebaseConfigured) {
-        const localAll = JSON.parse(localStorage.getItem("premios_local_all") || "{}");
-        localAll[currentVoterId] = {
-          ...(localAll[currentVoterId] || {}),
-          voterId: currentVoterId,
-          voterName: displayName,
-          pacmanHighScore: currentPersonalPacBest
-        };
-        localStorage.setItem("premios_local_all", JSON.stringify(localAll));
-        await loadArcadeLeaderboard();
+        const localPosts = JSON.parse(localStorage.getItem("premios_local_board") || "[]");
+        localPosts.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        renderBoardMessages(localPosts);
         return;
       }
 
       try {
-        setStatus(`¡Nuevo récord de ${voterObj.name}: ${currentPersonalPacBest} pts!`);
-        await setDoc(doc(db, "votos_gala", currentVoterId), {
-          voterId: currentVoterId,
-          voterName: displayName,
-          pacmanHighScore: currentPersonalPacBest,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-        await loadArcadeLeaderboard();
+        setStatus("Cargando tablón...");
+        const q = query(collection(db, "tablon_anuncios"), orderBy("createdAtMs", "desc"));
+        boardUnsubscribe = onSnapshot(q, (snapshot) => {
+          const posts = [];
+          snapshot.forEach(docSnap => {
+            posts.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          renderBoardMessages(posts);
+          setStatus("Conectado a Firebase ✓");
+        }, (err) => {
+          console.error(err);
+          setStatus("Error cargando el tablón");
+        });
       } catch (err) {
         console.error(err);
+        setStatus("Error conectando con el tablón");
       }
     }
 
-    function cloneMazeAndCount() {
-      let pellets = 0;
-      const copy = PAC_BASE_MAZE.map(row =>
-        row.map(cell => {
-          if (cell === 0 || cell === 3) pellets++;
-          return cell;
-        })
-      );
-      return { copy, pellets };
-    }
+    function renderBoardMessages(posts) {
+      const listEl = document.getElementById("boardMessagesList");
+      const countEl = document.getElementById("boardFeedCount");
+      countEl.textContent = `${posts.length} ${posts.length === 1 ? "mensaje" : "mensajes"}`;
+      listEl.innerHTML = "";
 
-    function resetPositionsAfterLife() {
-      pacState.frightenedTimer = 0;
-      pacState.ghostCombo = 0;
-      pacState.pacman = {
-        x: (9 + 0.5) * PAC_TILE,
-        y: (15 + 0.5) * PAC_TILE,
-        dir: { x: 0, y: 0 },
-        nextDir: { x: 0, y: 0 }
-      };
-      pacState.ghosts = [
-        { x: (9 + 0.5) * PAC_TILE,  y: (8 + 0.5) * PAC_TILE,  dir: { x: -1, y: 0 }, color: "#ef4444", decisionTile: "" },
-        { x: (9 + 0.5) * PAC_TILE,  y: (10 + 0.5) * PAC_TILE, dir: { x: 0, y: -1 }, color: "#f472b6", decisionTile: "" },
-        { x: (8 + 0.5) * PAC_TILE,  y: (10 + 0.5) * PAC_TILE, dir: { x: 1, y: 0 },  color: "#38bdf8", decisionTile: "" },
-        { x: (10 + 0.5) * PAC_TILE, y: (10 + 0.5) * PAC_TILE, dir: { x: -1, y: 0 }, color: "#f39c6b", decisionTile: "" }
-      ];
-    }
-
-    function resetPacmanFullGame(autoStart = false) {
-      stopPacmanLoop();
-      const { copy, pellets } = cloneMazeAndCount();
-      pacState.maze = copy;
-      pacState.pelletsLeft = pellets;
-      pacState.score = 0;
-      pacState.level = 1;
-      pacState.lives = 3;
-      pacState.gameOver = false;
-      pacState.running = autoStart;
-      resetPositionsAfterLife();
-      updatePacmanHUD();
-      drawPacmanFrame();
-
-      const overlay = document.getElementById("pacmanOverlay");
-      if (autoStart) {
-        overlay.classList.add("hidden");
-        pacLastTime = performance.now();
-        pacAnimId = requestAnimationFrame(pacmanGameLoop);
-      } else {
-        document.getElementById("pacOverlayTitle").textContent = "PAC-MAN";
-        document.getElementById("pacOverlaySub").textContent =
-          "Usa las flechas del teclado o WASD para moverte. Las bolas grandes te permiten comerte a los fantasmas.";
-        document.getElementById("pacStartBtn").textContent = "▶ EMPEZAR PARTIDA";
-        overlay.classList.remove("hidden");
-      }
-    }
-
-    function stopPacmanLoop() {
-      pacState.running = false;
-      if (pacAnimId) {
-        cancelAnimationFrame(pacAnimId);
-        pacAnimId = null;
-      }
-    }
-
-    function updatePacmanHUD() {
-      document.getElementById("pacScore").textContent = pacState.score;
-      document.getElementById("pacLevel").textContent = pacState.level;
-      document.getElementById("pacLives").textContent = pacState.lives > 0 ? "🟡".repeat(pacState.lives) : "💀";
-    }
-
-    function isTileWalkable(col, row, isGhost = false) {
-      if (row === 9 && (col < 0 || col >= PAC_COLS)) return true;
-      if (col < 0 || col >= PAC_COLS || row < 0 || row >= PAC_ROWS) return false;
-      const cell = pacState.maze[row][col];
-      if (cell === 1) return false;
-      if (cell === 4 && !isGhost) return false;
-      return true;
-    }
-
-    function setPacmanDirection(dx, dy) {
-      pacState.pacman.nextDir = { x: dx, y: dy };
-      if (
-        pacState.pacman.dir.x === -dx &&
-        pacState.pacman.dir.y === -dy
-      ) {
-        pacState.pacman.dir = { x: dx, y: dy };
-      }
-    }
-
-    function moveEntityOnGrid(entity, speed, isGhost, chooseDirFn) {
-      const col = Math.floor(entity.x / PAC_TILE);
-      const row = Math.floor(entity.y / PAC_TILE);
-      const centerX = (col + 0.5) * PAC_TILE;
-      const centerY = (row + 0.5) * PAC_TILE;
-      const distToCenter = Math.hypot(entity.x - centerX, entity.y - centerY);
-
-      if (!isGhost) {
-        const nd = entity.nextDir;
-        const wantsTurn = (nd.x !== 0 || nd.y !== 0) && (nd.x !== entity.dir.x || nd.y !== entity.dir.y);
-        if (wantsTurn && distToCenter <= speed + 1.5 && isTileWalkable(col + nd.x, row + nd.y, false)) {
-          entity.x = centerX;
-          entity.y = centerY;
-          entity.dir = { x: nd.x, y: nd.y };
-        }
-
-        if (distToCenter <= speed + 0.5 && !isTileWalkable(col + entity.dir.x, row + entity.dir.y, false)) {
-          entity.x = centerX;
-          entity.y = centerY;
-          entity.dir = { x: 0, y: 0 };
-        }
-      } else {
-        const tileKey = `${col},${row}`;
-        if (distToCenter <= speed + 1.0 && entity.decisionTile !== tileKey) {
-          entity.decisionTile = tileKey;
-          const chosen = chooseDirFn ? chooseDirFn(col, row) : null;
-          if (chosen && (chosen.x !== entity.dir.x || chosen.y !== entity.dir.y)) {
-            entity.x = centerX;
-            entity.y = centerY;
-            entity.dir = chosen;
-          }
-        }
-
-        if (distToCenter <= speed + 0.5 && !isTileWalkable(col + entity.dir.x, row + entity.dir.y, true)) {
-          entity.x = centerX;
-          entity.y = centerY;
-          entity.decisionTile = "";
-        }
-      }
-
-      entity.x += entity.dir.x * speed;
-      entity.y += entity.dir.y * speed;
-
-      // Túnel horizontal fila 9
-      if (entity.x < 0) entity.x += PAC_COLS * PAC_TILE;
-      if (entity.x >= PAC_COLS * PAC_TILE) entity.x -= PAC_COLS * PAC_TILE;
-    }
-
-    function updatePacmanStep(dtScale) {
-      const pac = pacState.pacman;
-      const pacSpeed = 2.35 * dtScale;
-
-      if (pacState.frightenedTimer > 0) {
-        pacState.frightenedTimer = Math.max(0, pacState.frightenedTimer - dtScale / 60);
-        if (pacState.frightenedTimer === 0) {
-          pacState.ghostCombo = 0;
-        }
-      }
-
-      moveEntityOnGrid(pac, pacSpeed, false, null);
-
-      if (pac.dir.x !== 0 || pac.dir.y !== 0) {
-        pacState.mouthPhase += 0.22 * dtScale;
-      }
-
-      // Comer bolas
-      const pCol = Math.floor(pac.x / PAC_TILE);
-      const pRow = Math.floor(pac.y / PAC_TILE);
-      if (pRow >= 0 && pRow < PAC_ROWS && pCol >= 0 && pCol < PAC_COLS) {
-        const cell = pacState.maze[pRow][pCol];
-        if (cell === 0) {
-          pacState.maze[pRow][pCol] = 2;
-          pacState.score += 10;
-          pacState.pelletsLeft--;
-          playPacSound("pellet");
-          updatePacmanHUD();
-        } else if (cell === 3) {
-          pacState.maze[pRow][pCol] = 2;
-          pacState.score += 50;
-          pacState.pelletsLeft--;
-          pacState.frightenedTimer = 7.5;
-          pacState.ghostCombo = 0;
-          playPacSound("power");
-          updatePacmanHUD();
-        }
-      }
-
-      // Comprobar subida de nivel
-      if (pacState.pelletsLeft <= 0) {
-        pacState.level++;
-        const { copy, pellets } = cloneMazeAndCount();
-        pacState.maze = copy;
-        pacState.pelletsLeft = pellets;
-        resetPositionsAfterLife();
-        updatePacmanHUD();
-        playRevealFanfare(3);
+      if (posts.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "board-empty-state";
+        empty.textContent = "Todavía nadie ha escrito en el tablón. ¡Sé el primero en romper el hielo!";
+        listEl.appendChild(empty);
         return;
       }
 
-      // Mover fantasmas
-      const baseGhostSpeed = Math.min(2.3, (1.82 + (pacState.level - 1) * 0.12)) * dtScale;
-      const ghostSpeed = pacState.frightenedTimer > 0 ? baseGhostSpeed * 0.62 : baseGhostSpeed;
+      posts.forEach((post, idx) => {
+        const person = PARTICIPANTS.find(x => x.id === post.authorId);
+        const displayName = person
+          ? `${person.name}${person.subtitle ? ` (${person.subtitle})` : ""}`
+          : (post.authorName || "Integrante");
+        const isOwn = Boolean(currentVoterId && post.authorId === currentVoterId);
 
-      pacState.ghosts.forEach(g => {
-        moveEntityOnGrid(g, ghostSpeed, true, (col, row) => {
-          // Salir de la casa de fantasmas
-          if (row === 10 && (col === 8 || col === 9 || col === 10)) {
-            if (col < 9) return { x: 1, y: 0 };
-            if (col > 9) return { x: -1, y: 0 };
-            return { x: 0, y: -1 };
-          }
-          if (row === 9 && col === 9) {
-            return { x: 0, y: -1 };
-          }
+        const article = document.createElement("article");
+        article.className = `board-post ${isOwn ? "own-post" : ""}`;
+        article.style.animationDelay = `${Math.min(idx, 10) * 0.04}s`;
 
-          const dirs = [
-            { x: 0, y: -1 },
-            { x: -1, y: 0 },
-            { x: 0, y: 1 },
-            { x: 1, y: 0 }
-          ];
-
-          const valid = dirs.filter(d => {
-            if (d.x === -g.dir.x && d.y === -g.dir.y) return false;
-            if (row === 8 && col === 9 && d.y === 1) return false;
-            return isTileWalkable(col + d.x, row + d.y, true);
-          });
-
-          if (valid.length === 0) {
-            return { x: -g.dir.x, y: -g.dir.y };
-          }
-
-          if (pacState.frightenedTimer > 0 || Math.random() < 0.25) {
-            return valid[Math.floor(Math.random() * valid.length)];
-          }
-
-          // Perseguir a Pac-Man
-          let best = valid[0];
-          let bestDist = Infinity;
-          valid.forEach(d => {
-            const nx = (col + d.x + 0.5) * PAC_TILE;
-            const ny = (row + d.y + 0.5) * PAC_TILE;
-            const dist = Math.hypot(nx - pac.x, ny - pac.y);
-            if (dist < bestDist) {
-              bestDist = dist;
-              best = d;
-            }
-          });
-          return best;
-        });
-
-        // Colisión fantasma - Pac-Man
-        const dist = Math.hypot(g.x - pac.x, g.y - pac.y);
-        if (dist < PAC_TILE * 0.68) {
-          if (pacState.frightenedTimer > 0) {
-            pacState.ghostCombo++;
-            const bonus = 200 * Math.pow(2, pacState.ghostCombo - 1);
-            pacState.score += bonus;
-            g.x = (9 + 0.5) * PAC_TILE;
-            g.y = (10 + 0.5) * PAC_TILE;
-            g.dir = { x: 0, y: -1 };
-            g.decisionTile = "";
-            playPacSound("eatGhost");
-            updatePacmanHUD();
-          } else {
-            handlePacmanHit();
-          }
+        // Avatar
+        const avatarWrap = document.createElement("div");
+        avatarWrap.className = "board-post-avatar";
+        if (person && person.img) {
+          const img = document.createElement("img");
+          img.src = person.img;
+          img.alt = person.name;
+          img.onerror = () => {
+            img.remove();
+            avatarWrap.textContent = displayName.slice(0, 2).toUpperCase();
+          };
+          avatarWrap.appendChild(img);
+        } else {
+          avatarWrap.textContent = displayName.slice(0, 2).toUpperCase();
         }
+
+        // Contenido principal
+        const main = document.createElement("div");
+        main.className = "board-post-main";
+
+        const meta = document.createElement("div");
+        meta.className = "board-post-meta";
+
+        const authorWrap = document.createElement("div");
+        authorWrap.className = "board-post-author-wrap";
+
+        const authorSpan = document.createElement("span");
+        authorSpan.className = "board-post-author";
+        authorSpan.textContent = displayName;
+        authorWrap.appendChild(authorSpan);
+
+        if (isOwn) {
+          const youTag = document.createElement("span");
+          youTag.className = "board-post-you-tag";
+          youTag.textContent = "Tú";
+          authorWrap.appendChild(youTag);
+        }
+
+        const rightMeta = document.createElement("div");
+        rightMeta.className = "board-post-right";
+
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "board-post-time";
+        timeSpan.textContent = formatBoardDate(post.createdAtMs);
+        rightMeta.appendChild(timeSpan);
+
+        if (isOwn) {
+          const delBtn = document.createElement("button");
+          delBtn.className = "board-delete-btn";
+          delBtn.textContent = "Borrar";
+          delBtn.title = "Eliminar mi mensaje";
+          delBtn.onclick = () => deleteBoardPost(post.id);
+          rightMeta.appendChild(delBtn);
+        }
+
+        meta.appendChild(authorWrap);
+        meta.appendChild(rightMeta);
+
+        const body = document.createElement("div");
+        body.className = "board-post-body";
+        body.textContent = post.text || "";
+
+        main.appendChild(meta);
+        main.appendChild(body);
+
+        article.appendChild(avatarWrap);
+        article.appendChild(main);
+        listEl.appendChild(article);
       });
     }
 
-    function handlePacmanHit() {
-      playPacSound("death");
-      pacState.lives--;
-      updatePacmanHUD();
+    async function publishBoardPost() {
+      if (!currentVoterId || !currentPasswordHash) return;
 
-      if (pacState.lives <= 0) {
-        stopPacmanLoop();
-        pacState.gameOver = true;
-        savePacmanHighScoreIfNeeded(pacState.score);
+      const textarea = document.getElementById("boardTextarea");
+      const btn = document.getElementById("publishBoardBtn");
+      const text = textarea.value.trim();
+      if (!text) return;
 
-        document.getElementById("pacOverlayTitle").textContent = "FIN DE LA PARTIDA";
-        document.getElementById("pacOverlaySub").textContent =
-          `Has conseguido ${pacState.score} puntos.${currentVoterId ? " Si has batido tu récord, ya está guardado en el Top 3." : ""}`;
-        document.getElementById("pacStartBtn").textContent = "↻ JUGAR DE NUEVO";
-        document.getElementById("pacmanOverlay").classList.remove("hidden");
-      } else {
-        resetPositionsAfterLife();
+      const person = PARTICIPANTS.find(x => x.id === currentVoterId);
+      const displayName = person
+        ? `${person.name}${person.subtitle ? ` (${person.subtitle})` : ""}`
+        : "Integrante";
+
+      btn.disabled = true;
+      btn.textContent = "PUBLICANDO...";
+
+      const payload = {
+        authorId: currentVoterId,
+        authorName: displayName,
+        text,
+        createdAtMs: Date.now()
+      };
+
+      try {
+        if (!isFirebaseConfigured) {
+          const localPosts = JSON.parse(localStorage.getItem("premios_local_board") || "[]");
+          localPosts.unshift({ id: `local_${Date.now()}`, ...payload });
+          localStorage.setItem("premios_local_board", JSON.stringify(localPosts));
+          renderBoardMessages(localPosts);
+          setStatus("Mensaje publicado en local ✓");
+        } else {
+          setStatus("Publicando mensaje...");
+          await addDoc(collection(db, "tablon_anuncios"), {
+            ...payload,
+            createdAt: serverTimestamp()
+          });
+          setStatus("Mensaje publicado ✓");
+        }
+
+        textarea.value = "";
+        document.getElementById("boardCharCount").textContent = "0";
+      } catch (err) {
+        console.error(err);
+        setStatus("Error al publicar el mensaje");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "PUBLICAR EN EL TABLÓN →";
       }
     }
 
-    function drawPacmanFrame() {
-      const canvas = document.getElementById("pacmanCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
+    async function deleteBoardPost(postId) {
+      if (!postId) return;
 
-      ctx.fillStyle = "#050608";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Dibujar laberinto y bolas
-      for (let r = 0; r < PAC_ROWS; r++) {
-        for (let c = 0; c < PAC_COLS; c++) {
-          const cell = pacState.maze[r][c];
-          const x = c * PAC_TILE;
-          const y = r * PAC_TILE;
-
-          if (cell === 1) {
-            ctx.fillStyle = "#141c2b";
-            ctx.fillRect(x + 1, y + 1, PAC_TILE - 2, PAC_TILE - 2);
-            ctx.strokeStyle = "#2b436b";
-            ctx.lineWidth = 1.5;
-            ctx.strokeRect(x + 1.5, y + 1.5, PAC_TILE - 3, PAC_TILE - 3);
-          } else if (cell === 4) {
-            ctx.fillStyle = "#f39c6b";
-            ctx.fillRect(x, y + PAC_TILE / 2 - 2, PAC_TILE, 4);
-          } else if (cell === 0) {
-            ctx.fillStyle = "#fde68a";
-            ctx.beginPath();
-            ctx.arc(x + PAC_TILE / 2, y + PAC_TILE / 2, 3, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (cell === 3) {
-            const pulse = 5.5 + Math.sin(performance.now() / 140) * 1.4;
-            ctx.fillStyle = "#f5c451";
-            ctx.beginPath();
-            ctx.arc(x + PAC_TILE / 2, y + PAC_TILE / 2, pulse, 0, Math.PI * 2);
-            ctx.fill();
-          }
+      try {
+        if (!isFirebaseConfigured) {
+          const localPosts = JSON.parse(localStorage.getItem("premios_local_board") || "[]")
+            .filter(p => p.id !== postId);
+          localStorage.setItem("premios_local_board", JSON.stringify(localPosts));
+          renderBoardMessages(localPosts);
+          setStatus("Mensaje eliminado");
+          return;
         }
-      }
 
-      // Dibujar Pac-Man
-      const pac = pacState.pacman;
-      let angleOffset = 0;
-      if (pac.dir.x === -1) angleOffset = Math.PI;
-      else if (pac.dir.y === -1) angleOffset = -Math.PI / 2;
-      else if (pac.dir.y === 1) angleOffset = Math.PI / 2;
-
-      const mouthAngle = (pac.dir.x === 0 && pac.dir.y === 0)
-        ? 0.22
-        : 0.08 + Math.abs(Math.sin(pacState.mouthPhase)) * 0.28;
-
-      ctx.fillStyle = "#f5c451";
-      ctx.beginPath();
-      ctx.moveTo(pac.x, pac.y);
-      ctx.arc(
-        pac.x,
-        pac.y,
-        PAC_TILE * 0.42,
-        angleOffset + mouthAngle * Math.PI,
-        angleOffset + (2 - mouthAngle) * Math.PI
-      );
-      ctx.closePath();
-      ctx.fill();
-
-      // Dibujar Fantasmas
-      pacState.ghosts.forEach(g => {
-        const isFrightened = pacState.frightenedTimer > 0;
-        const isFlashing = isFrightened && pacState.frightenedTimer < 2.2 && Math.floor(pacState.frightenedTimer * 8) % 2 === 0;
-
-        ctx.fillStyle = isFrightened
-          ? (isFlashing ? "#ffffff" : "#2563eb")
-          : g.color;
-
-        const r = PAC_TILE * 0.41;
-        ctx.beginPath();
-        ctx.arc(g.x, g.y - 2, r, Math.PI, 0, false);
-        ctx.lineTo(g.x + r, g.y + r - 1);
-        ctx.lineTo(g.x + r * 0.33, g.y + r - 5);
-        ctx.lineTo(g.x, g.y + r - 1);
-        ctx.lineTo(g.x - r * 0.33, g.y + r - 5);
-        ctx.lineTo(g.x - r, g.y + r - 1);
-        ctx.closePath();
-        ctx.fill();
-
-        // Ojos
-        ctx.fillStyle = isFrightened && !isFlashing ? "#fde68a" : "#ffffff";
-        ctx.beginPath();
-        ctx.arc(g.x - 4, g.y - 3, 2.7, 0, Math.PI * 2);
-        ctx.arc(g.x + 4, g.y - 3, 2.7, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (!isFrightened) {
-          ctx.fillStyle = "#0f172a";
-          ctx.beginPath();
-          ctx.arc(g.x - 4 + g.dir.x * 1.2, g.y - 3 + g.dir.y * 1.2, 1.4, 0, Math.PI * 2);
-          ctx.arc(g.x + 4 + g.dir.x * 1.2, g.y - 3 + g.dir.y * 1.2, 1.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-    }
-
-    function pacmanGameLoop(now) {
-      if (!pacState.running) return;
-      const dt = Math.min(0.05, (now - pacLastTime) / 1000);
-      pacLastTime = now;
-
-      updatePacmanStep(dt * 60);
-      drawPacmanFrame();
-
-      if (pacState.running) {
-        pacAnimId = requestAnimationFrame(pacmanGameLoop);
+        setStatus("Eliminando mensaje...");
+        await deleteDoc(doc(db, "tablon_anuncios", postId));
+        setStatus("Mensaje eliminado ✓");
+      } catch (err) {
+        console.error(err);
+        setStatus("Error al eliminar el mensaje");
       }
     }
 
@@ -3292,7 +2809,7 @@
     async function enterGalaMode() {
       isGalaMode = true;
       isPalmaresView = false;
-      isArcadeView = false;
+      isBoardView = false;
       voterBadge.style.display = "none";
       hideAllViews();
       galaView.style.display = "block";
@@ -3666,34 +3183,24 @@
     // =========================================================================
     document.getElementById("enterVotingBtn").onclick = () => showVoting();
 
-    // Eventos Zona Arcade Pac-Man
-    document.getElementById("openArcadeBtn").onclick = () => showArcadeZone();
-    document.getElementById("backFromArcadeBtn").onclick = () => showReception(false);
-    document.getElementById("arcadeUnlockProfileBtn").onclick = () => {
+    // Eventos Tablón de Anuncios
+    document.getElementById("openBoardBtn").onclick = () => showBoardView();
+    document.getElementById("backFromBoardBtn").onclick = () => showReception(false);
+    document.getElementById("boardUnlockProfileBtn").onclick = () => {
       showReception(false);
       const panel = document.getElementById("selectorPanel");
       panel.classList.add("attention");
       setTimeout(() => panel.classList.remove("attention"), 900);
     };
-    document.getElementById("pacStartBtn").onclick = () => resetPacmanFullGame(true);
-    document.getElementById("pacRestartBtn").onclick = () => resetPacmanFullGame(true);
-    document.getElementById("arcadeSoundToggleBtn").onclick = (e) => {
-      soundEnabled = !soundEnabled;
-      e.target.textContent = soundEnabled ? "🔊 Sonido Arcade: ON" : "🔇 Sonido Arcade: OFF";
-      document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
-    };
-
-    document.querySelectorAll(".dpad-btn").forEach(btn => {
-      const handler = (e) => {
+    document.getElementById("publishBoardBtn").onclick = () => publishBoardPost();
+    document.getElementById("boardTextarea").addEventListener("input", (e) => {
+      document.getElementById("boardCharCount").textContent = e.target.value.length;
+    });
+    document.getElementById("boardTextarea").addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
         e.preventDefault();
-        const dir = btn.dataset.dir;
-        if (dir === "up") setPacmanDirection(0, -1);
-        else if (dir === "down") setPacmanDirection(0, 1);
-        else if (dir === "left") setPacmanDirection(-1, 0);
-        else if (dir === "right") setPacmanDirection(1, 0);
-      };
-      btn.addEventListener("touchstart", handler, { passive: false });
-      btn.addEventListener("mousedown", handler);
+        publishBoardPost();
+      }
     });
 
     document.getElementById("prevCatBtn").onclick = () => {
@@ -3768,7 +3275,6 @@
     document.getElementById("soundToggleBtn").onclick = (e) => {
       soundEnabled = !soundEnabled;
       e.target.textContent = soundEnabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
-      document.getElementById("arcadeSoundToggleBtn").textContent = soundEnabled ? "🔊 Sonido Arcade: ON" : "🔇 Sonido Arcade: OFF";
     };
 
     document.getElementById("galaPrevBtn").onclick = () => {
@@ -3805,21 +3311,10 @@
       playRevealFanfare(1);
     };
 
-    // Teclado global (Modo Gala + Pac-Man)
+    // Teclado global (Modo Gala)
     document.addEventListener("keydown", (e) => {
       const modalsClosed = pinModal.classList.contains("hidden") && profileAuthModal.classList.contains("hidden");
       if (!modalsClosed) return;
-
-      if (isArcadeView) {
-        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
-          e.preventDefault();
-        }
-        if (e.code === "ArrowUp" || e.code === "KeyW") setPacmanDirection(0, -1);
-        else if (e.code === "ArrowDown" || e.code === "KeyS") setPacmanDirection(0, 1);
-        else if (e.code === "ArrowLeft" || e.code === "KeyA") setPacmanDirection(-1, 0);
-        else if (e.code === "ArrowRight" || e.code === "KeyD") setPacmanDirection(1, 0);
-        return;
-      }
 
       if (e.code === "Space" && isGalaMode) {
         e.preventDefault();
