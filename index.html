@@ -152,7 +152,7 @@
     }
 
     /* =========================================================================
-       SALA DE RECEPCIÓN (Selector a la izquierda + Foto a la derecha)
+       SALA DE RECEPCIÓN (Selector a la izquierda + Foto y Arcade a la derecha)
        ========================================================================= */
     .reception-container {
       position: relative;
@@ -312,7 +312,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
 
     .group-photo-frame {
@@ -332,7 +332,7 @@
     .group-photo-frame img {
       width: 100%;
       height: 100%;
-      max-height: 450px;
+      max-height: 410px;
       object-fit: cover;
       display: block;
       border-radius: 2px;
@@ -340,7 +340,7 @@
 
     .group-photo-fallback {
       width: 100%;
-      min-height: 320px;
+      min-height: 300px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -375,6 +375,378 @@
     .btn-enter-voting {
       padding: 16px 32px;
       font-size: 0.88rem;
+    }
+
+    /* Tarjeta de acceso al Minijuego en Bienvenido */
+    .arcade-promo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(245, 196, 81, 0.11) 0%, #0b0d10 75%);
+      border: 1px solid rgba(245, 196, 81, 0.42);
+      padding: 16px 20px;
+      border-radius: 4px;
+    }
+
+    .arcade-promo-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .arcade-promo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(245, 196, 81, 0.16);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .arcade-promo-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    .arcade-promo-desc {
+      font-size: 0.82rem;
+      color: #d1d5db;
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       ZONA ARCADE — PAC-MAN + TOP 3 AL LADO
+       ========================================================================= */
+    .arcade-layout {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .arcade-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arcade-board-panel {
+      background: #0b0d10;
+      border: 1px solid #22262b;
+      border-radius: 4px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .arcade-hud {
+      width: 100%;
+      max-width: 494px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #13161b;
+      border: 1px solid #242930;
+      padding: 12px 16px;
+      border-radius: 3px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hud-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hud-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hud-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .hud-value.gold {
+      color: var(--gold);
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      max-width: 494px;
+      background: #050608;
+      border: 2px solid #262c36;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+    }
+
+    #pacmanCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .canvas-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 6, 8, 0.84);
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 5;
+    }
+
+    .canvas-overlay.hidden {
+      display: none;
+    }
+
+    .overlay-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .overlay-sub {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      max-width: 320px;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .arcade-controls-row {
+      width: 100%;
+      max-width: 494px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Cruceta táctil para móviles */
+    .touch-dpad {
+      display: none;
+      margin-top: 18px;
+      grid-template-columns: repeat(3, 58px);
+      grid-template-rows: repeat(2, 54px);
+      gap: 8px;
+      justify-content: center;
+    }
+
+    @media (max-width: 850px) {
+      .touch-dpad {
+        display: grid;
+      }
+    }
+
+    .dpad-btn {
+      background: #181c22;
+      border: 1px solid #2d333d;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .dpad-btn:active {
+      background: var(--gold);
+      color: #000000;
+      border-color: var(--gold);
+    }
+
+    /* Panel derecho: Top 3 Arcade */
+    .arcade-sidebar {
+      background: #0b0d10;
+      border: 1px solid #22262b;
+      border-radius: 4px;
+      padding: 24px;
+    }
+
+    .sidebar-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .sidebar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    .arcade-top3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top3-card {
+      display: grid;
+      grid-template-columns: 38px 50px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: #13161b;
+      border: 1px solid #242930;
+      padding: 12px 14px;
+      border-radius: 4px;
+    }
+
+    .top3-card.pos-1 {
+      border-color: var(--gold);
+      background: radial-gradient(circle at left, rgba(245, 196, 81, 0.16) 0%, #13161b 75%);
+      box-shadow: 0 0 24px rgba(245, 196, 81, 0.16);
+    }
+
+    .top3-card.pos-2 {
+      border-color: rgba(203, 213, 225, 0.65);
+    }
+
+    .top3-card.pos-3 {
+      border-color: rgba(205, 127, 50, 0.65);
+    }
+
+    .top3-medal {
+      font-size: 1.35rem;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .top3-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #1c2026;
+    }
+
+    .top3-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .top3-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .top3-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .top3-score {
+      text-align: right;
+    }
+
+    .top3-score-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .top3-card.pos-1 .top3-score-num {
+      color: var(--gold);
+    }
+
+    .top3-score-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .arcade-rest-list {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #1e232a;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rest-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: #d1d5db;
+      padding: 6px 8px;
+      background: #0f1216;
+      border-radius: 3px;
+    }
+
+    .rest-row strong {
+      color: var(--accent);
+    }
+
+    .guest-warning-box {
+      margin-top: 18px;
+      padding: 14px;
+      background: rgba(243, 156, 107, 0.09);
+      border: 1px solid rgba(243, 156, 107, 0.4);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: #e5e7eb;
+      line-height: 1.45;
+    }
+
+    .guest-warning-box button {
+      margin-top: 10px;
+      width: 100%;
     }
 
     /* Navegación de categorías */
@@ -1298,7 +1670,7 @@
         </div>
       </aside>
 
-      <!-- Derecha: Foto del grupo y botón de entrada -->
+      <!-- Derecha: Foto del grupo, entrada a votación y zona Pac-Man -->
       <div class="reception-photo-panel">
         <div class="group-photo-frame">
           <img
@@ -1320,7 +1692,104 @@
             ENTRAR A LA VOTACIÓN →
           </button>
         </div>
+
+        <!-- Zona Arcade Pac-Man -->
+        <div class="arcade-promo-bar">
+          <div class="arcade-promo-info">
+            <div class="arcade-promo-icon">🕹️</div>
+            <div>
+              <div class="arcade-promo-title">Zona Arcade — Pac-Man</div>
+              <div class="arcade-promo-desc">Bate el récord del grupo y entra en el Top 3 oficial mientras esperas la gala.</div>
+            </div>
+          </div>
+          <button class="btn-gala btn-gold" id="openArcadeBtn">JUGAR PAC-MAN →</button>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ZONA ARCADE: PAC-MAN + TOP 3 -->
+  <section class="container" id="arcadeView" style="display: none;">
+    <div class="cat-nav">
+      <div class="cat-controls">
+        <button class="nav-btn" id="backFromArcadeBtn">← Volver a Recepción</button>
+        <button class="nav-btn" id="arcadeSoundToggleBtn">🔊 Sonido Arcade: ON</button>
+      </div>
+      <div class="progress-pill" id="arcadePlayerBadge">
+        Jugando como: <span>Invitado</span>
+      </div>
+    </div>
+
+    <section class="category-header" style="margin-bottom: 24px;">
+      <span class="palmares-kicker">Minijuego Oficial</span>
+      <h1 class="category-title">ZONA ARCADE — PAC-MAN</h1>
+      <p class="category-desc">Come todas las bolas, esquiva a los fantasmas y consigue la máxima puntuación para entrar en el podio.</p>
+    </section>
+
+    <div class="arcade-layout">
+      <!-- Izquierda: Tablero Pac-Man -->
+      <div class="arcade-board-panel">
+        <div class="arcade-hud">
+          <div class="hud-stat">
+            <span class="hud-label">Puntos</span>
+            <span class="hud-value" id="pacScore">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">Tu Récord</span>
+            <span class="hud-value gold" id="pacPersonalBest">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">Nivel</span>
+            <span class="hud-value" id="pacLevel">1</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">Vidas</span>
+            <span class="hud-value" id="pacLives">🟡🟡🟡</span>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="pacmanCanvas" width="494" height="546"></canvas>
+
+          <div class="canvas-overlay" id="pacmanOverlay">
+            <div class="overlay-title" id="pacOverlayTitle">PAC-MAN</div>
+            <p class="overlay-sub" id="pacOverlaySub">
+              Usa las flechas del teclado o WASD para moverte. Las bolas grandes te permiten comerte a los fantasmas.
+            </p>
+            <button class="btn-gala btn-gold" id="pacStartBtn">▶ EMPEZAR PARTIDA</button>
+          </div>
+        </div>
+
+        <div class="arcade-controls-row">
+          <span>Controles: Flechas / WASD</span>
+          <button class="nav-btn" id="pacRestartBtn">↻ Reiniciar partida</button>
+        </div>
+
+        <!-- Cruceta táctil en móviles -->
+        <div class="touch-dpad">
+          <div></div>
+          <button class="dpad-btn" data-dir="up">▲</button>
+          <div></div>
+          <button class="dpad-btn" data-dir="left">◀</button>
+          <button class="dpad-btn" data-dir="down">▼</button>
+          <button class="dpad-btn" data-dir="right">▶</button>
+        </div>
+      </div>
+
+      <!-- Derecha: Top 3 Récords -->
+      <aside class="arcade-sidebar">
+        <span class="sidebar-kicker">Salón de la Fama</span>
+        <h2 class="sidebar-title">TOP 3 RÉCORDS</h2>
+        <p class="sidebar-desc">Los reyes del arcade en el grupo. La puntuación máxima de cada perfil se guarda automáticamente.</p>
+
+        <div class="arcade-top3-list" id="arcadeTop3List"></div>
+        <div class="arcade-rest-list" id="arcadeRestList" style="display: none;"></div>
+
+        <div class="guest-warning-box" id="arcadeGuestWarning" style="display: none;">
+          Estás jugando sin perfil desbloqueado. Tu puntuación actual no se guardará en el Top 3 hasta que entres con tu nombre.
+          <button class="btn-gala" id="arcadeUnlockProfileBtn">🔓 Elegir mi perfil</button>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -1476,8 +1945,8 @@
       measurementId: "G-JWM0957NG1"
     };
 
-    // Contraseña del Modo Gala y clave maestra de administrador
-    const GALA_PIN = "27occa";
+    // Hash SHA-256 de la contraseña de administrador
+    const GALA_PIN_HASH = "260bb787f4bac05595db9a2d3cef5aed598aed49caca4d878149b536335af74b";
 
     // =========================================================================
     // 2. DATOS DEL GRUPO Y CATEGORÍAS (20 CATEGORÍAS)
@@ -1520,7 +1989,7 @@
     ];
 
     // =========================================================================
-    // 3. SHA-256 PURO EN JS (Funciona igual en file:// local y en HTTPS GitHub)
+    // 3. SHA-256 PURO EN JS
     // =========================================================================
     function sha256(ascii) {
       function rightRotate(value, amount) {
@@ -1601,7 +2070,7 @@
     }
 
     // =========================================================================
-    // 4. MOTOR DE AUDIO SINTETIZADO (MODO GALA)
+    // 4. MOTOR DE AUDIO SINTETIZADO (GALA + ARCADE)
     // =========================================================================
     let soundEnabled = true;
     let audioCtx = null;
@@ -1721,6 +2190,58 @@
       } catch (e) {}
     }
 
+    function playPacSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        if (type === "pellet") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.055);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === "power") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.24);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "eatGhost") {
+          osc.type = "square";
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.exponentialRampToValueAtTime(1100, now + 0.28);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === "death") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(480, now);
+          osc.frequency.exponentialRampToValueAtTime(75, now + 0.55);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.58);
+        }
+      } catch (e) {}
+    }
+
     // =========================================================================
     // 5. INICIALIZACIÓN DE FIREBASE Y ESTADO
     // =========================================================================
@@ -1732,13 +2253,14 @@
       db = getFirestore(app);
     }
 
-    // Estado activo (solo se rellena tras superar la contraseña)
+    // Estado activo del usuario
     let currentVoterId = null;
     let currentPasswordHash = null;
     let userVotes = {};
+    let currentPersonalPacBest = 0;
     let currentCatIndex = 0;
 
-    // Estado temporal del modal de autenticación de perfil
+    // Estado modal autenticación
     let pendingAuth = {
       voterId: null,
       isNewProfile: false,
@@ -1748,6 +2270,7 @@
     // Estado Modo Gala
     let isGalaMode = false;
     let isPalmaresView = false;
+    let isArcadeView = false;
     let galaCatIndex = 0;
     let revealStage = 0;
     let isRevealing = false;
@@ -1759,6 +2282,7 @@
     const pinModal = document.getElementById("pinModal");
     const profileAuthModal = document.getElementById("profileAuthModal");
     const receptionView = document.getElementById("receptionView");
+    const arcadeView = document.getElementById("arcadeView");
     const votingView = document.getElementById("votingView");
     const finishView = document.getElementById("finishView");
     const galaView = document.getElementById("galaView");
@@ -1771,7 +2295,9 @@
     }
 
     function hideAllViews() {
+      stopPacmanLoop();
       receptionView.style.display = "none";
+      arcadeView.style.display = "none";
       votingView.style.display = "none";
       finishView.style.display = "none";
       galaView.style.display = "none";
@@ -1783,15 +2309,17 @@
         currentVoterId = null;
         currentPasswordHash = null;
         userVotes = {};
+        currentPersonalPacBest = 0;
         currentCatIndex = 0;
         updateReceptionSelectionUI();
         updateReceptionVoteStatus();
       }
       isGalaMode = false;
       isPalmaresView = false;
+      isArcadeView = false;
       galaSpotlight.classList.remove("active");
       document.getElementById("toggleGalaBtn").textContent = "MODO GALA";
-      voterBadge.style.display = "none";
+      voterBadge.style.display = currentVoterId ? "flex" : "none";
       hideAllViews();
       receptionView.style.display = "block";
     }
@@ -1805,6 +2333,7 @@
       }
       isGalaMode = false;
       isPalmaresView = false;
+      isArcadeView = false;
       galaSpotlight.classList.remove("active");
       document.getElementById("toggleGalaBtn").textContent = "MODO GALA";
       voterBadge.style.display = "flex";
@@ -1934,7 +2463,6 @@
       const p = PARTICIPANTS.find(x => x.id === pendingAuth.voterId);
       if (!p) return;
 
-      // CASO 1: PRIMERA VEZ (CREAR CONTRASEÑA)
       if (pendingAuth.isNewProfile) {
         if (rawPass.length < 4) {
           errBox.textContent = "Pon al menos 4 caracteres o números para proteger tu perfil.";
@@ -1949,6 +2477,7 @@
 
         const newHash = hashPassword(rawPass);
         const initialVotes = pendingAuth.existingData?.votes || {};
+        const initialPacBest = pendingAuth.existingData?.pacmanHighScore || 0;
 
         if (!isFirebaseConfigured) {
           const localAll = JSON.parse(localStorage.getItem("premios_local_all") || "{}");
@@ -1956,6 +2485,7 @@
             voterId: p.id,
             voterName: `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""}`,
             votes: initialVotes,
+            pacmanHighScore: initialPacBest,
             passwordHash: newHash
           };
           localStorage.setItem("premios_local_all", JSON.stringify(localAll));
@@ -1966,13 +2496,14 @@
               voterId: p.id,
               voterName: `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""}`,
               votes: initialVotes,
+              pacmanHighScore: initialPacBest,
               passwordHash: newHash,
               updatedAt: serverTimestamp()
             }, { merge: true });
             setStatus("Perfil protegido ✓");
           } catch (err) {
             console.error(err);
-            errBox.textContent = "Error al guardar en Firebase. Revisa que hayas actualizado las Reglas.";
+            errBox.textContent = "Error al guardar en Firebase.";
             errBox.style.display = "block";
             return;
           }
@@ -1981,18 +2512,19 @@
         currentVoterId = p.id;
         currentPasswordHash = newHash;
         userVotes = initialVotes;
+        currentPersonalPacBest = initialPacBest;
         currentCatIndex = 0;
 
         profileAuthModal.classList.add("hidden");
+        voterBadge.style.display = "flex";
         updateReceptionSelectionUI();
         updateReceptionVoteStatus();
         return;
       }
 
-      // CASO 2: PERFIL EXISTENTE (VERIFICAR CONTRASEÑA O CLAVE MAESTRA ADMIN)
       const enteredHash = hashPassword(rawPass);
       const isUserValid = enteredHash === pendingAuth.existingData.passwordHash;
-      const isAdminOverride = rawPass === GALA_PIN;
+      const isAdminOverride = enteredHash === GALA_PIN_HASH;
 
       if (!isUserValid && !isAdminOverride) {
         errBox.textContent = "Contraseña incorrecta. Inténtalo de nuevo.";
@@ -2003,9 +2535,11 @@
       currentVoterId = p.id;
       currentPasswordHash = pendingAuth.existingData.passwordHash;
       userVotes = pendingAuth.existingData.votes || {};
+      currentPersonalPacBest = Number(pendingAuth.existingData.pacmanHighScore || 0);
       currentCatIndex = 0;
 
       profileAuthModal.classList.add("hidden");
+      voterBadge.style.display = "flex";
       updateReceptionSelectionUI();
       updateReceptionVoteStatus();
 
@@ -2072,6 +2606,7 @@
       if (!isFirebaseConfigured) {
         const localAll = JSON.parse(localStorage.getItem("premios_local_all") || "{}");
         localAll[currentVoterId] = {
+          ...(localAll[currentVoterId] || {}),
           voterId: currentVoterId,
           voterName: voterObj.name,
           votes: userVotes,
@@ -2157,11 +2692,599 @@
     }
 
     // =========================================================================
-    // 7. LÓGICA DEL MODO GALA SECUENCIAL (3.º -> 2.º -> 1.º + PALMARÉS FINAL)
+    // 7. ZONA ARCADE: PAC-MAN + CLASIFICACIÓN TOP 3
+    // =========================================================================
+    const PAC_TILE = 26;
+    const PAC_COLS = 19;
+    const PAC_ROWS = 21;
+
+    // 1 = Pared, 0 = Bola (10 pts), 2 = Vacío, 3 = Bola Poder (50 pts), 4 = Puerta fantasmas
+    const PAC_BASE_MAZE = [
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+      [1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,1],
+      [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
+      [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,0,1],
+      [1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1],
+      [1,1,1,1,0,1,1,1,2,1,2,1,1,1,0,1,1,1,1],
+      [1,1,1,1,0,1,2,2,2,2,2,2,2,1,0,1,1,1,1],
+      [2,2,2,2,0,2,2,1,1,4,1,1,2,2,0,2,2,2,2],
+      [1,1,1,1,0,1,2,1,2,2,2,1,2,1,0,1,1,1,1],
+      [1,1,1,1,0,1,2,1,1,1,1,1,2,1,0,1,1,1,1],
+      [1,1,1,1,0,1,2,2,2,2,2,2,2,1,0,1,1,1,1],
+      [1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1],
+      [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
+      [1,3,0,1,0,0,0,0,0,2,0,0,0,0,0,1,0,3,1],
+      [1,1,0,1,0,1,0,1,1,1,1,1,0,1,0,1,0,1,1],
+      [1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1],
+      [1,0,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    ];
+
+    let pacState = {
+      running: false,
+      gameOver: false,
+      score: 0,
+      level: 1,
+      lives: 3,
+      pelletsLeft: 0,
+      frightenedTimer: 0,
+      ghostCombo: 0,
+      mouthPhase: 0,
+      maze: [],
+      pacman: { x: 0, y: 0, dir: { x: 0, y: 0 }, nextDir: { x: 0, y: 0 } },
+      ghosts: []
+    };
+
+    let pacAnimId = null;
+    let pacLastTime = 0;
+
+    async function showArcadeZone() {
+      isGalaMode = false;
+      isPalmaresView = false;
+      isArcadeView = true;
+      galaSpotlight.classList.remove("active");
+      document.getElementById("toggleGalaBtn").textContent = "MODO GALA";
+      voterBadge.style.display = currentVoterId ? "flex" : "none";
+
+      hideAllViews();
+      arcadeView.style.display = "block";
+
+      const p = PARTICIPANTS.find(x => x.id === currentVoterId);
+      const badge = document.getElementById("arcadePlayerBadge");
+      const guestWarn = document.getElementById("arcadeGuestWarning");
+
+      if (p) {
+        const fullName = `${p.name}${p.subtitle ? ` (${p.subtitle})` : ""}`;
+        badge.innerHTML = `Jugando como: <span>${fullName}</span>`;
+        guestWarn.style.display = "none";
+      } else {
+        badge.innerHTML = `Jugando como: <span>Invitado (sin guardar récord)</span>`;
+        guestWarn.style.display = "block";
+      }
+
+      document.getElementById("pacPersonalBest").textContent = currentPersonalPacBest;
+      resetPacmanFullGame(false);
+      await loadArcadeLeaderboard();
+    }
+
+    async function loadArcadeLeaderboard() {
+      await fetchAllVotes();
+
+      const bestByUser = {};
+      PARTICIPANTS.forEach(p => {
+        bestByUser[p.id] = 0;
+      });
+
+      allVotesDocs.forEach(d => {
+        if (d.voterId && typeof d.pacmanHighScore === "number") {
+          bestByUser[d.voterId] = Math.max(bestByUser[d.voterId] || 0, d.pacmanHighScore);
+        }
+      });
+
+      if (currentVoterId) {
+        bestByUser[currentVoterId] = Math.max(bestByUser[currentVoterId] || 0, currentPersonalPacBest);
+        currentPersonalPacBest = bestByUser[currentVoterId];
+        document.getElementById("pacPersonalBest").textContent = currentPersonalPacBest;
+      }
+
+      const ranked = PARTICIPANTS
+        .map(p => ({ ...p, highScore: bestByUser[p.id] || 0 }))
+        .filter(p => p.highScore > 0)
+        .sort((a, b) => b.highScore - a.highScore);
+
+      const top3Container = document.getElementById("arcadeTop3List");
+      const restContainer = document.getElementById("arcadeRestList");
+      top3Container.innerHTML = "";
+      restContainer.innerHTML = "";
+
+      const medals = ["🥇", "🥈", "🥉"];
+
+      for (let i = 0; i < 3; i++) {
+        const player = ranked[i];
+        const card = document.createElement("div");
+        card.className = `top3-card pos-${i + 1}`;
+
+        if (!player) {
+          card.innerHTML = `
+            <div class="top3-medal">${medals[i]}</div>
+            <div class="top3-avatar" style="display:flex;align-items:center;justify-content:center;color:#4b5563;font-weight:800;">?</div>
+            <div>
+              <div class="top3-name" style="color:#6b7280;">Puesto libre</div>
+              <div class="top3-sub">Aún sin récord</div>
+            </div>
+            <div class="top3-score">
+              <div class="top3-score-num" style="color:#4b5563;">—</div>
+              <div class="top3-score-lbl">Pts</div>
+            </div>
+          `;
+        } else {
+          const fullName = `${player.name}${player.subtitle ? ` (${player.subtitle})` : ""}`;
+          card.innerHTML = `
+            <div class="top3-medal">${medals[i]}</div>
+            <div class="top3-avatar">
+              <img src="${player.img}" alt="${player.name}" onerror="this.style.display='none'">
+            </div>
+            <div>
+              <div class="top3-name">${fullName}</div>
+              <div class="top3-sub">Top ${i + 1} del grupo</div>
+            </div>
+            <div class="top3-score">
+              <div class="top3-score-num">${player.highScore}</div>
+              <div class="top3-score-lbl">Pts</div>
+            </div>
+          `;
+        }
+        top3Container.appendChild(card);
+      }
+
+      if (ranked.length > 3) {
+        restContainer.style.display = "flex";
+        ranked.slice(3).forEach((player, idx) => {
+          const fullName = `${player.name}${player.subtitle ? ` (${player.subtitle})` : ""}`;
+          const row = document.createElement("div");
+          row.className = "rest-row";
+          row.innerHTML = `
+            <span>#${idx + 4} ${fullName}</span>
+            <strong>${player.highScore} pts</strong>
+          `;
+          restContainer.appendChild(row);
+        });
+      } else {
+        restContainer.style.display = "none";
+      }
+    }
+
+    async function savePacmanHighScoreIfNeeded(score) {
+      if (!currentVoterId || score <= currentPersonalPacBest) return;
+
+      currentPersonalPacBest = score;
+      document.getElementById("pacPersonalBest").textContent = currentPersonalPacBest;
+
+      const voterObj = PARTICIPANTS.find(p => p.id === currentVoterId);
+      const displayName = `${voterObj.name}${voterObj.subtitle ? ` (${voterObj.subtitle})` : ""}`;
+
+      if (!isFirebaseConfigured) {
+        const localAll = JSON.parse(localStorage.getItem("premios_local_all") || "{}");
+        localAll[currentVoterId] = {
+          ...(localAll[currentVoterId] || {}),
+          voterId: currentVoterId,
+          voterName: displayName,
+          pacmanHighScore: currentPersonalPacBest
+        };
+        localStorage.setItem("premios_local_all", JSON.stringify(localAll));
+        await loadArcadeLeaderboard();
+        return;
+      }
+
+      try {
+        setStatus(`¡Nuevo récord de ${voterObj.name}: ${currentPersonalPacBest} pts!`);
+        await setDoc(doc(db, "votos_gala", currentVoterId), {
+          voterId: currentVoterId,
+          voterName: displayName,
+          pacmanHighScore: currentPersonalPacBest,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        await loadArcadeLeaderboard();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function cloneMazeAndCount() {
+      let pellets = 0;
+      const copy = PAC_BASE_MAZE.map(row =>
+        row.map(cell => {
+          if (cell === 0 || cell === 3) pellets++;
+          return cell;
+        })
+      );
+      return { copy, pellets };
+    }
+
+    function resetPositionsAfterLife() {
+      pacState.frightenedTimer = 0;
+      pacState.ghostCombo = 0;
+      pacState.pacman = {
+        x: (9 + 0.5) * PAC_TILE,
+        y: (15 + 0.5) * PAC_TILE,
+        dir: { x: 0, y: 0 },
+        nextDir: { x: 0, y: 0 }
+      };
+      pacState.ghosts = [
+        { x: (9 + 0.5) * PAC_TILE,  y: (8 + 0.5) * PAC_TILE,  dir: { x: -1, y: 0 }, color: "#ef4444", inHouse: false },
+        { x: (9 + 0.5) * PAC_TILE,  y: (10 + 0.5) * PAC_TILE, dir: { x: 0, y: -1 }, color: "#f472b6", inHouse: true },
+        { x: (8 + 0.5) * PAC_TILE,  y: (10 + 0.5) * PAC_TILE, dir: { x: 1, y: 0 },  color: "#38bdf8", inHouse: true },
+        { x: (10 + 0.5) * PAC_TILE, y: (10 + 0.5) * PAC_TILE, dir: { x: -1, y: 0 }, color: "#f39c6b", inHouse: true }
+      ];
+    }
+
+    function resetPacmanFullGame(autoStart = false) {
+      stopPacmanLoop();
+      const { copy, pellets } = cloneMazeAndCount();
+      pacState.maze = copy;
+      pacState.pelletsLeft = pellets;
+      pacState.score = 0;
+      pacState.level = 1;
+      pacState.lives = 3;
+      pacState.gameOver = false;
+      pacState.running = autoStart;
+      resetPositionsAfterLife();
+      updatePacmanHUD();
+      drawPacmanFrame();
+
+      const overlay = document.getElementById("pacmanOverlay");
+      if (autoStart) {
+        overlay.classList.add("hidden");
+        pacLastTime = performance.now();
+        pacAnimId = requestAnimationFrame(pacmanGameLoop);
+      } else {
+        document.getElementById("pacOverlayTitle").textContent = "PAC-MAN";
+        document.getElementById("pacOverlaySub").textContent =
+          "Usa las flechas del teclado o WASD para moverte. Las bolas grandes te permiten comerte a los fantasmas.";
+        document.getElementById("pacStartBtn").textContent = "▶ EMPEZAR PARTIDA";
+        overlay.classList.remove("hidden");
+      }
+    }
+
+    function stopPacmanLoop() {
+      pacState.running = false;
+      if (pacAnimId) {
+        cancelAnimationFrame(pacAnimId);
+        pacAnimId = null;
+      }
+    }
+
+    function updatePacmanHUD() {
+      document.getElementById("pacScore").textContent = pacState.score;
+      document.getElementById("pacLevel").textContent = pacState.level;
+      document.getElementById("pacLives").textContent = pacState.lives > 0 ? "🟡".repeat(pacState.lives) : "💀";
+    }
+
+    function isTileWalkable(col, row, isGhost = false) {
+      if (row === 9 && (col < 0 || col >= PAC_COLS)) return true;
+      if (col < 0 || col >= PAC_COLS || row < 0 || row >= PAC_ROWS) return false;
+      const cell = pacState.maze[row][col];
+      if (cell === 1) return false;
+      if (cell === 4 && !isGhost) return false;
+      return true;
+    }
+
+    function setPacmanDirection(dx, dy) {
+      pacState.pacman.nextDir = { x: dx, y: dy };
+      if (
+        pacState.pacman.dir.x === -dx &&
+        pacState.pacman.dir.y === -dy
+      ) {
+        pacState.pacman.dir = { x: dx, y: dy };
+      }
+    }
+
+    function moveEntityOnGrid(entity, speed, isGhost, chooseDirFn) {
+      const col = Math.floor(entity.x / PAC_TILE);
+      const row = Math.floor(entity.y / PAC_TILE);
+      const centerX = (col + 0.5) * PAC_TILE;
+      const centerY = (row + 0.5) * PAC_TILE;
+
+      const distToCenter = Math.hypot(entity.x - centerX, entity.y - centerY);
+
+      if (distToCenter <= speed + 0.5) {
+        if (chooseDirFn) {
+          const chosen = chooseDirFn(col, row);
+          if (chosen) {
+            entity.x = centerX;
+            entity.y = centerY;
+            entity.dir = chosen;
+          }
+        }
+
+        if (!isTileWalkable(col + entity.dir.x, row + entity.dir.y, isGhost)) {
+          entity.x = centerX;
+          entity.y = centerY;
+          if (!isGhost) {
+            entity.dir = { x: 0, y: 0 };
+          }
+        }
+      }
+
+      entity.x += entity.dir.x * speed;
+      entity.y += entity.dir.y * speed;
+
+      // Túnel horizontal fila 9
+      if (entity.x < 0) entity.x += PAC_COLS * PAC_TILE;
+      if (entity.x >= PAC_COLS * PAC_TILE) entity.x -= PAC_COLS * PAC_TILE;
+    }
+
+    function updatePacmanStep(dtScale) {
+      const pac = pacState.pacman;
+      const pacSpeed = 2.35 * dtScale;
+
+      if (pacState.frightenedTimer > 0) {
+        pacState.frightenedTimer = Math.max(0, pacState.frightenedTimer - dtScale / 60);
+        if (pacState.frightenedTimer === 0) {
+          pacState.ghostCombo = 0;
+        }
+      }
+
+      moveEntityOnGrid(pac, pacSpeed, false, (col, row) => {
+        const nd = pac.nextDir;
+        if ((nd.x !== 0 || nd.y !== 0) && isTileWalkable(col + nd.x, row + nd.y, false)) {
+          return { x: nd.x, y: nd.y };
+        }
+        return null;
+      });
+
+      if (pac.dir.x !== 0 || pac.dir.y !== 0) {
+        pacState.mouthPhase += 0.22 * dtScale;
+      }
+
+      // Comer bolas
+      const pCol = Math.floor(pac.x / PAC_TILE);
+      const pRow = Math.floor(pac.y / PAC_TILE);
+      if (pRow >= 0 && pRow < PAC_ROWS && pCol >= 0 && pCol < PAC_COLS) {
+        const cell = pacState.maze[pRow][pCol];
+        if (cell === 0) {
+          pacState.maze[pRow][pCol] = 2;
+          pacState.score += 10;
+          pacState.pelletsLeft--;
+          playPacSound("pellet");
+          updatePacmanHUD();
+        } else if (cell === 3) {
+          pacState.maze[pRow][pCol] = 2;
+          pacState.score += 50;
+          pacState.pelletsLeft--;
+          pacState.frightenedTimer = 7.5;
+          pacState.ghostCombo = 0;
+          playPacSound("power");
+          updatePacmanHUD();
+        }
+      }
+
+      // Comprobar subida de nivel
+      if (pacState.pelletsLeft <= 0) {
+        pacState.level++;
+        const { copy, pellets } = cloneMazeAndCount();
+        pacState.maze = copy;
+        pacState.pelletsLeft = pellets;
+        resetPositionsAfterLife();
+        updatePacmanHUD();
+        playRevealFanfare(3);
+        return;
+      }
+
+      // Mover fantasmas
+      const baseGhostSpeed = Math.min(2.3, (1.82 + (pacState.level - 1) * 0.12)) * dtScale;
+      const ghostSpeed = pacState.frightenedTimer > 0 ? baseGhostSpeed * 0.62 : baseGhostSpeed;
+
+      pacState.ghosts.forEach(g => {
+        moveEntityOnGrid(g, ghostSpeed, true, (col, row) => {
+          // Salir de la casa de fantasmas
+          if (row === 10 && (col === 8 || col === 9 || col === 10)) {
+            if (col < 9) return { x: 1, y: 0 };
+            if (col > 9) return { x: -1, y: 0 };
+            return { x: 0, y: -1 };
+          }
+          if (row === 9 && col === 9) {
+            return { x: 0, y: -1 };
+          }
+
+          const dirs = [
+            { x: 0, y: -1 },
+            { x: -1, y: 0 },
+            { x: 0, y: 1 },
+            { x: 1, y: 0 }
+          ];
+
+          const valid = dirs.filter(d => {
+            if (d.x === -g.dir.x && d.y === -g.dir.y) return false;
+            if (row === 8 && col === 9 && d.y === 1) return false;
+            return isTileWalkable(col + d.x, row + d.y, true);
+          });
+
+          if (valid.length === 0) {
+            return { x: -g.dir.x, y: -g.dir.y };
+          }
+
+          if (pacState.frightenedTimer > 0 || Math.random() < 0.25) {
+            return valid[Math.floor(Math.random() * valid.length)];
+          }
+
+          // Perseguir a Pac-Man
+          let best = valid[0];
+          let bestDist = Infinity;
+          valid.forEach(d => {
+            const nx = (col + d.x + 0.5) * PAC_TILE;
+            const ny = (row + d.y + 0.5) * PAC_TILE;
+            const dist = Math.hypot(nx - pac.x, ny - pac.y);
+            if (dist < bestDist) {
+              bestDist = dist;
+              best = d;
+            }
+          });
+          return best;
+        });
+
+        // Colisión fantasma - Pac-Man
+        const dist = Math.hypot(g.x - pac.x, g.y - pac.y);
+        if (dist < PAC_TILE * 0.68) {
+          if (pacState.frightenedTimer > 0) {
+            pacState.ghostCombo++;
+            const bonus = 200 * Math.pow(2, pacState.ghostCombo - 1);
+            pacState.score += bonus;
+            g.x = (9 + 0.5) * PAC_TILE;
+            g.y = (10 + 0.5) * PAC_TILE;
+            g.dir = { x: 0, y: -1 };
+            playPacSound("eatGhost");
+            updatePacmanHUD();
+          } else {
+            handlePacmanHit();
+          }
+        }
+      });
+    }
+
+    function handlePacmanHit() {
+      playPacSound("death");
+      pacState.lives--;
+      updatePacmanHUD();
+
+      if (pacState.lives <= 0) {
+        stopPacmanLoop();
+        pacState.gameOver = true;
+        savePacmanHighScoreIfNeeded(pacState.score);
+
+        document.getElementById("pacOverlayTitle").textContent = "FIN DE LA PARTIDA";
+        document.getElementById("pacOverlaySub").textContent =
+          `Has conseguido ${pacState.score} puntos.${currentVoterId ? " Si has batido tu récord, ya está guardado en el Top 3." : ""}`;
+        document.getElementById("pacStartBtn").textContent = "↻ JUGAR DE NUEVO";
+        document.getElementById("pacmanOverlay").classList.remove("hidden");
+      } else {
+        resetPositionsAfterLife();
+      }
+    }
+
+    function drawPacmanFrame() {
+      const canvas = document.getElementById("pacmanCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#050608";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Dibujar laberinto y bolas
+      for (let r = 0; r < PAC_ROWS; r++) {
+        for (let c = 0; c < PAC_COLS; c++) {
+          const cell = pacState.maze[r][c];
+          const x = c * PAC_TILE;
+          const y = r * PAC_TILE;
+
+          if (cell === 1) {
+            ctx.fillStyle = "#141c2b";
+            ctx.fillRect(x + 1, y + 1, PAC_TILE - 2, PAC_TILE - 2);
+            ctx.strokeStyle = "#2b436b";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(x + 1.5, y + 1.5, PAC_TILE - 3, PAC_TILE - 3);
+          } else if (cell === 4) {
+            ctx.fillStyle = "#f39c6b";
+            ctx.fillRect(x, y + PAC_TILE / 2 - 2, PAC_TILE, 4);
+          } else if (cell === 0) {
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath();
+            ctx.arc(x + PAC_TILE / 2, y + PAC_TILE / 2, 3, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (cell === 3) {
+            const pulse = 5.5 + Math.sin(performance.now() / 140) * 1.4;
+            ctx.fillStyle = "#f5c451";
+            ctx.beginPath();
+            ctx.arc(x + PAC_TILE / 2, y + PAC_TILE / 2, pulse, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Dibujar Pac-Man
+      const pac = pacState.pacman;
+      let angleOffset = 0;
+      if (pac.dir.x === -1) angleOffset = Math.PI;
+      else if (pac.dir.y === -1) angleOffset = -Math.PI / 2;
+      else if (pac.dir.y === 1) angleOffset = Math.PI / 2;
+
+      const mouthAngle = (pac.dir.x === 0 && pac.dir.y === 0)
+        ? 0.22
+        : 0.08 + Math.abs(Math.sin(pacState.mouthPhase)) * 0.28;
+
+      ctx.fillStyle = "#f5c451";
+      ctx.beginPath();
+      ctx.moveTo(pac.x, pac.y);
+      ctx.arc(
+        pac.x,
+        pac.y,
+        PAC_TILE * 0.42,
+        angleOffset + mouthAngle * Math.PI,
+        angleOffset + (2 - mouthAngle) * Math.PI
+      );
+      ctx.closePath();
+      ctx.fill();
+
+      // Dibujar Fantasmas
+      pacState.ghosts.forEach(g => {
+        const isFrightened = pacState.frightenedTimer > 0;
+        const isFlashing = isFrightened && pacState.frightenedTimer < 2.2 && Math.floor(pacState.frightenedTimer * 8) % 2 === 0;
+
+        ctx.fillStyle = isFrightened
+          ? (isFlashing ? "#ffffff" : "#2563eb")
+          : g.color;
+
+        const r = PAC_TILE * 0.41;
+        ctx.beginPath();
+        ctx.arc(g.x, g.y - 2, r, Math.PI, 0, false);
+        ctx.lineTo(g.x + r, g.y + r - 1);
+        ctx.lineTo(g.x + r * 0.33, g.y + r - 5);
+        ctx.lineTo(g.x, g.y + r - 1);
+        ctx.lineTo(g.x - r * 0.33, g.y + r - 5);
+        ctx.lineTo(g.x - r, g.y + r - 1);
+        ctx.closePath();
+        ctx.fill();
+
+        // Ojos
+        ctx.fillStyle = isFrightened && !isFlashing ? "#fde68a" : "#ffffff";
+        ctx.beginPath();
+        ctx.arc(g.x - 4, g.y - 3, 2.7, 0, Math.PI * 2);
+        ctx.arc(g.x + 4, g.y - 3, 2.7, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!isFrightened) {
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(g.x - 4 + g.dir.x * 1.2, g.y - 3 + g.dir.y * 1.2, 1.4, 0, Math.PI * 2);
+          ctx.arc(g.x + 4 + g.dir.x * 1.2, g.y - 3 + g.dir.y * 1.2, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    }
+
+    function pacmanGameLoop(now) {
+      if (!pacState.running) return;
+      const dt = Math.min(0.05, (now - pacLastTime) / 1000);
+      pacLastTime = now;
+
+      updatePacmanStep(dt * 60);
+      drawPacmanFrame();
+
+      if (pacState.running) {
+        pacAnimId = requestAnimationFrame(pacmanGameLoop);
+      }
+    }
+
+    // =========================================================================
+    // 8. LÓGICA DEL MODO GALA SECUENCIAL (3.º -> 2.º -> 1.º + PALMARÉS FINAL)
     // =========================================================================
     async function enterGalaMode() {
       isGalaMode = true;
       isPalmaresView = false;
+      isArcadeView = false;
       voterBadge.style.display = "none";
       hideAllViews();
       galaView.style.display = "block";
@@ -2191,15 +3314,15 @@
       }
 
       try {
-        setStatus("Recopilando escrutinio...");
+        setStatus("Recopilando datos...");
         const snap = await getDocs(collection(db, "votos_gala"));
         allVotesDocs = [];
         snap.forEach(d => allVotesDocs.push(d.data()));
         document.getElementById("totalVotersStat").textContent = allVotesDocs.length;
-        setStatus("Escrutinio cargado");
+        setStatus("Conectado a Firebase ✓");
       } catch (err) {
         console.error(err);
-        setStatus("Error leyendo votos totales");
+        setStatus("Error leyendo datos");
       }
     }
 
@@ -2531,9 +3654,39 @@
     }
 
     // =========================================================================
-    // 8. EVENTOS DE NAVEGACIÓN Y BOTONES
+    // 9. EVENTOS DE NAVEGACIÓN Y CONTROLES
     // =========================================================================
     document.getElementById("enterVotingBtn").onclick = () => showVoting();
+
+    // Eventos Zona Arcade Pac-Man
+    document.getElementById("openArcadeBtn").onclick = () => showArcadeZone();
+    document.getElementById("backFromArcadeBtn").onclick = () => showReception(false);
+    document.getElementById("arcadeUnlockProfileBtn").onclick = () => {
+      showReception(false);
+      const panel = document.getElementById("selectorPanel");
+      panel.classList.add("attention");
+      setTimeout(() => panel.classList.remove("attention"), 900);
+    };
+    document.getElementById("pacStartBtn").onclick = () => resetPacmanFullGame(true);
+    document.getElementById("pacRestartBtn").onclick = () => resetPacmanFullGame(true);
+    document.getElementById("arcadeSoundToggleBtn").onclick = (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "🔊 Sonido Arcade: ON" : "🔇 Sonido Arcade: OFF";
+      document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
+    };
+
+    document.querySelectorAll(".dpad-btn").forEach(btn => {
+      const handler = (e) => {
+        e.preventDefault();
+        const dir = btn.dataset.dir;
+        if (dir === "up") setPacmanDirection(0, -1);
+        else if (dir === "down") setPacmanDirection(0, 1);
+        else if (dir === "left") setPacmanDirection(-1, 0);
+        else if (dir === "right") setPacmanDirection(1, 0);
+      };
+      btn.addEventListener("touchstart", handler, { passive: false });
+      btn.addEventListener("mousedown", handler);
+    });
 
     document.getElementById("prevCatBtn").onclick = () => {
       if (currentCatIndex > 0) { currentCatIndex--; renderCategory(); }
@@ -2591,7 +3744,7 @@
 
     document.getElementById("cancelPinBtn").onclick = () => pinModal.classList.add("hidden");
     document.getElementById("confirmPinBtn").onclick = () => {
-      if (document.getElementById("pinInput").value === GALA_PIN) {
+      if (hashPassword(document.getElementById("pinInput").value) === GALA_PIN_HASH) {
         pinModal.classList.add("hidden");
         enterGalaMode();
       } else {
@@ -2607,6 +3760,7 @@
     document.getElementById("soundToggleBtn").onclick = (e) => {
       soundEnabled = !soundEnabled;
       e.target.textContent = soundEnabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
+      document.getElementById("arcadeSoundToggleBtn").textContent = soundEnabled ? "🔊 Sonido Arcade: ON" : "🔇 Sonido Arcade: OFF";
     };
 
     document.getElementById("galaPrevBtn").onclick = () => {
@@ -2643,13 +3797,23 @@
       playRevealFanfare(1);
     };
 
+    // Teclado global (Modo Gala + Pac-Man)
     document.addEventListener("keydown", (e) => {
-      if (
-        e.code === "Space" &&
-        isGalaMode &&
-        pinModal.classList.contains("hidden") &&
-        profileAuthModal.classList.contains("hidden")
-      ) {
+      const modalsClosed = pinModal.classList.contains("hidden") && profileAuthModal.classList.contains("hidden");
+      if (!modalsClosed) return;
+
+      if (isArcadeView) {
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+          e.preventDefault();
+        }
+        if (e.code === "ArrowUp" || e.code === "KeyW") setPacmanDirection(0, -1);
+        else if (e.code === "ArrowDown" || e.code === "KeyS") setPacmanDirection(0, 1);
+        else if (e.code === "ArrowLeft" || e.code === "KeyA") setPacmanDirection(-1, 0);
+        else if (e.code === "ArrowRight" || e.code === "KeyD") setPacmanDirection(1, 0);
+        return;
+      }
+
+      if (e.code === "Space" && isGalaMode) {
         e.preventDefault();
         if (isPalmaresView) {
           launchConfetti(true);
